@@ -1,0 +1,326 @@
+  :root {
+    --green-dark: #1a3a1a;
+    --green-mid: #2d5a27;
+    --gold: #f0c030;
+    --silver: #c0c8d0;
+    --white: #f5f5f0;
+    --card-bg: rgba(10,30,10,0.72);
+    --card-border: rgba(255,255,255,0.13);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--green-dark);
+    color: var(--white);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background-image:
+      repeating-linear-gradient(90deg, transparent, transparent calc(10% - 1px), rgba(255,255,255,0.09) calc(10% - 1px), rgba(255,255,255,0.09) 10%),
+      repeating-linear-gradient(180deg, transparent, transparent calc(8% - 1px), rgba(255,255,255,0.05) calc(8% - 1px), rgba(255,255,255,0.05) 8%),
+      linear-gradient(160deg, #1a3a1a 0%, #2d5a27 40%, #1e4a1e 70%, #152a15 100%);
+    background-attachment: fixed;
+  }
+
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+  header::before {
+    content: '';
+    display: block;
+    width: 320px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0 auto 1.5rem;
+  }
+  .league-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--gold);
+    text-shadow: 0 2px 18px rgba(0,0,0,0.7), 0 0 40px rgba(240,192,48,0.25);
+    line-height: 1;
+  }
+  .league-sub {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--silver);
+    letter-spacing: 0.2em;
+    margin-top: 0.6rem;
+  }
+  .league-tagline {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--silver);
+    letter-spacing: 0.08em;
+    margin-top: 0.75rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(240,192,48,0.5);
+  }
+  header::after {
+    content: '🏈';
+    font-size: 2rem;
+    display: block;
+    margin-top: 0.75rem;
+  }
+
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    width: 100%;
+    max-width: 1100px;
+  }
+
+  .nav-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    padding: 1.75rem 1.5rem;
+    backdrop-filter: blur(6px);
+    text-decoration: none;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    transition: border-color 0.2s, transform 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .nav-card::after {
+    content: '→';
+    position: absolute;
+    bottom: 1.25rem;
+    right: 1.25rem;
+    font-size: 1.1rem;
+    color: rgba(240,192,48,0.4);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .nav-card:hover {
+    border-color: rgba(240,192,48,0.55);
+    transform: translateY(-3px);
+  }
+  .nav-card:hover::after {
+    color: var(--gold);
+    transform: translateX(3px);
+  }
+
+  .nav-card { cursor: pointer; }
+  .nav-card.gold   { border-left: 3px solid var(--gold); }
+  .nav-card.silver { border-left: 3px solid var(--silver); }
+  .nav-card.blue   { border-left: 3px solid #2980b9; }
+  .nav-card.teal   { border-left: 3px solid #27ae9e; }
+  .nav-card.purple { border-left: 3px solid #8e44ad; }
+
+  .nav-icon { font-size: 2rem; line-height: 1; }
+
+  .nav-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .nav-desc {
+    font-size: 0.85rem;
+    color: var(--silver);
+    line-height: 1.5;
+    padding-bottom: 0.1rem;
+  }
+
+  .card-sub-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: 0.35rem;
+    width: 100%;
+  }
+  .card-sub-links a {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.67rem;
+    letter-spacing: 0.07em;
+    color: rgba(192,200,208,0.85);
+    text-decoration: none;
+    padding: 0.18rem 0.5rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 3px;
+    background: rgba(255,255,255,0.04);
+    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    white-space: nowrap;
+  }
+  .card-sub-links a:hover {
+    color: var(--gold);
+    border-color: rgba(240,192,48,0.45);
+    background: rgba(240,192,48,0.07);
+  }
+  .nav-card.has-sub::after { display: none; }
+
+  /* ---- PAYOUT + RULES ROW ---- */
+  .payout-section {
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 2rem;
+  }
+  .info-row {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .payout-section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid rgba(240,192,48,0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .payout-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--gold);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    backdrop-filter: blur(6px);
+    min-width: 280px;
+    max-width: 480px;
+  }
+  .rules-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--silver);
+    border-radius: 6px;
+    padding: 1.25rem 1.5rem;
+    backdrop-filter: blur(6px);
+    min-width: 280px;
+    max-width: 480px;
+  }
+  .rules-card ul { list-style: none; }
+  .rules-card li {
+    padding: 0.5rem 0 0.5rem 1.3rem;
+    position: relative;
+    font-size: 0.88rem;
+    color: var(--white);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    line-height: 1.5;
+  }
+  .rules-card li:last-child { border-bottom: none; }
+  .rules-card li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: bold;
+  }
+  .payout-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 0.9rem;
+  }
+  .payout-row:last-child { border-bottom: none; }
+  .payout-label { color: var(--silver); }
+  .payout-amount {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+  .payout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid rgba(240,192,48,0.4);
+  }
+  .payout-total .payout-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .payout-total .payout-amount {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.08em;
+  }
+
+  /* ---- SITE NAV ---- */
+  body { justify-content: flex-start; align-items: stretch; padding: 0; }
+  .page-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+  .site-nav {
+    background: rgba(10,25,10,0.95);
+    border-bottom: 2px solid rgba(240,192,48,0.25);
+    padding: 0.65rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(8px);
+  }
+  .site-nav-brand {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .site-nav-links { display: flex; gap: 0.15rem; flex-wrap: wrap; align-items: center; }
+  .site-nav-links a {
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--silver);
+    text-decoration: none;
+    padding: 0.3rem 0.75rem 0.2rem;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s;
+  }
+  .site-nav-links a:hover { color: var(--white); }
+  .site-nav-links a.active { color: var(--gold); border-bottom-color: rgba(240,192,48,0.7); }
