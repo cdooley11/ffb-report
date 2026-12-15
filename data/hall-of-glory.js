@@ -4,9 +4,8 @@
 //
 // After a season: add the new champion at the TOP of `champions`,
 // and the new Beer Mile result at the TOP of `beerMile`.
-// The newest Beer Mile "winner" also gets a card in the Hall of Glory.
 //
-// color: the name-label color on the card — gold | silver | bronze | green | blue | red
+// color: the name-label color on the card — gold | silver | bronze | green | blue
 // ================================================================
 
 FFB.hallOfGlory = {

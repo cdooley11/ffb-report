@@ -19,18 +19,11 @@
   }
 
   // ---- Hall of Glory ----
-  // Newest champion first, then the newest Beer Mile "winner", then older champions.
+  // One card per champion, newest first.
   function renderHallOfGlory() {
-    const { champions, beerMile } = FFB.hallOfGlory;
-    const cards = champions.map(c => ({
+    const cards = FFB.hallOfGlory.champions.map(c => ({
       icon: '🏆', label: `${c.year} Champion`, cls: 'card-champion', color: c.color, name: c.name, img: c.img,
     }));
-    if (beerMile.length) {
-      const latest = beerMile[0];
-      cards.splice(1, 0, {
-        icon: '🍺🏃', label: `${latest.year} Beer Mile`, cls: 'card-loser', color: 'red', name: latest.name, img: latest.img,
-      });
-    }
 
     const grid = document.getElementById('honors-grid');
     cards.forEach(h => {

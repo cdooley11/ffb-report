@@ -93,7 +93,6 @@ beerMile: [
   { year: 2026, name: 'Don Heimer', time: '9 min 12 sec', img: 'Photos/don-beermile-2026.jpg' },
   …
 ```
-The newest Beer Mile entry automatically gets a card in the Hall of Glory next to the champion.
 
 **3. Check it**: open `history.html` and `CommishNote.html` and make sure the new year shows up.
 

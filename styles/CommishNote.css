@@ -137,13 +137,11 @@ main {
 .honor-team-label.gold   { color: var(--gold); }
 .honor-team-label.silver { color: var(--silver); }
 .honor-team-label.bronze { color: var(--bronze); }
-.honor-team-label.red    { color: #e74c3c; }
 .honor-team-label.green  { color: #58d68d; }
 .honor-team-label.blue   { color: #5dade2; }
 
 /* card left-border accents */
 .card-champion { border-left: 3px solid var(--gold); }
-.card-loser    { border-left: 3px solid var(--red-loss); }
 .card-1st      { border-left: 3px solid var(--gold); }
 .card-2nd      { border-left: 3px solid var(--silver); }
 .card-3rd      { border-left: 3px solid var(--bronze); }
