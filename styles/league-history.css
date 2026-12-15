@@ -1,0 +1,138 @@
+/* League History page only — shared table/tab styles are in data-page.css */
+
+.strong { font-family: 'Oswald', sans-serif; font-weight: 600; color: var(--white); }
+
+/* ---- RIVALRY GRID ---- */
+.h2h-grid td, .h2h-grid th { text-align: center; padding: 0.45rem 0.5rem; }
+.h2h-grid td.name-col { text-align: left; }
+.h2h-col { writing-mode: vertical-rl; transform: rotate(180deg); height: 90px; vertical-align: bottom; }
+.h2h-cell { cursor: pointer; font-family: 'Oswald', sans-serif; font-size: 0.85rem; }
+.h2h-cell:hover { outline: 1px solid var(--gold); }
+.h2h-win  { background: rgba(129,199,132,0.16); color: #a5d6a7; }
+.h2h-loss { background: rgba(229,115,115,0.14); color: #ef9a9a; }
+.h2h-even { color: var(--silver); }
+.h2h-self { background: rgba(255,255,255,0.04); }
+
+/* ---- RIVALRY DETAIL ---- */
+.rivalry-picker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.rivalry-picker select {
+  background: var(--card-bg);
+  color: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  padding: 0.45rem 0.75rem;
+  font-family: 'Oswald', sans-serif;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  min-width: 160px;
+}
+.rivalry-picker .vs { font-family: 'Oswald', sans-serif; color: var(--gold); letter-spacing: 0.15em; }
+
+.rivalry-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-top: 3px solid var(--gold);
+  border-radius: 6px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.75rem;
+  backdrop-filter: blur(6px);
+}
+.rivalry-score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: 'Oswald', sans-serif;
+  margin-bottom: 1rem;
+}
+.rivalry-score span { font-size: 1.2rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--silver); min-width: 120px; }
+.rivalry-score span:first-child { text-align: right; }
+.rivalry-score strong { font-size: 2.6rem; color: var(--gold); line-height: 1; }
+.rivalry-score em { font-style: normal; font-size: 1.6rem; color: var(--silver); }
+.rivalry-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem 1.5rem;
+  font-size: 0.88rem;
+  margin-bottom: 1rem;
+}
+.fact-label {
+  display: block;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.2rem;
+}
+.meetings { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+.meeting {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.05);
+  white-space: nowrap;
+}
+
+/* ---- RECORDS ---- */
+.records-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.record-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  backdrop-filter: blur(6px);
+}
+.record-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(240,192,48,0.25);
+}
+.record-row {
+  display: grid;
+  grid-template-columns: 1.4rem 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.record-row:last-child { border-bottom: none; }
+.record-rank { font-family: 'Oswald', sans-serif; color: var(--silver); font-size: 0.8rem; text-align: center; }
+.record-who { font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 0.95rem; }
+.record-detail { display: block; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 0.72rem; color: var(--silver); opacity: 0.8; }
+.record-value { font-family: 'Oswald', sans-serif; font-weight: 600; color: var(--white); white-space: nowrap; }
+.record-top .record-value { color: var(--gold); font-size: 1.15rem; }
+.record-top .record-who { color: var(--white); font-size: 1.05rem; }
+
+/* ---- SEASON FINISHES ---- */
+td.finish { text-align: center; line-height: 1.2; }
+.finish-rank { display: block; font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 0.9rem; }
+.finish-record { display: block; font-size: 0.72rem; color: var(--silver); }
+.finish-playoffs { background: rgba(41,128,185,0.14); }
+.finish-champ { background: rgba(240,192,48,0.18); }
+.finish-champ .finish-rank { color: var(--gold); }
+tr.ex-row td { opacity: 0.6; }
+.legend-champ { color: var(--gold); }
+.legend-playoffs { padding: 0 0.4rem; border-radius: 3px; background: rgba(41,128,185,0.3); }
+
+@media (max-width: 640px) {
+  .rivalry-score span { min-width: 0; font-size: 0.95rem; }
+  .rivalry-score strong { font-size: 2rem; }
+}
+.flip-note { margin: 0.6rem 0 0; }

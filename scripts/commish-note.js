@@ -46,8 +46,13 @@
     const tbody = document.getElementById('vsall-standings');
     tbody.innerHTML = '<tr><td colspan="5" class="table-msg">⏳ Loading standings...</td></tr>';
     try {
-      const { rosters, teamName } = await FFB.sleeper.getLeague(season);
-      const matchupsByWeek = await FFB.sleeper.getMatchupsByWeek(season);
+      // Regular season only — playoff weeks don't count toward this award.
+      const [{ rosters, teamName }, regularWeeks] = await Promise.all([
+        FFB.sleeper.getLeague(season),
+        FFB.sleeper.getRegularSeasonWeeks(season),
+      ]);
+      document.getElementById('vsall-weeks').textContent = `Weeks 1–${regularWeeks}`;
+      const matchupsByWeek = await FFB.sleeper.getMatchupsByWeek(season, regularWeeks);
 
       const record = {};
       rosters.forEach(r => { record[r.roster_id] = { w: 0, l: 0, pf: 0 }; });
@@ -124,26 +129,9 @@
     });
   }
 
-  // ---- Tabs (deep-link with index.html#beermile) ----
-  function setupTabs() {
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${btn.dataset.tab}`));
-      });
-    });
-
-    const hash = location.hash.slice(1);
-    const target = hash && document.querySelector(`.tab-btn[data-tab="${CSS.escape(hash)}"]`);
-    if (target) {
-      target.click();
-      document.querySelector('.tab-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-
   renderHallOfGlory();
   renderVsAllStandings();
   renderWeeklyWinners();
   renderBeerMile();
-  setupTabs();
+  FFB.setupTabs({ scrollOnHash: true }); // deep-link: index.html#beermile
 })();

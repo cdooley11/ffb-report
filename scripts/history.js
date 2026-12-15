@@ -180,14 +180,7 @@
     document.getElementById('weekly-wrap').innerHTML = html + '</tbody></table>';
   }
 
-  // ---- TABS ----
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const name = btn.dataset.tab;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
-    });
-  });
+  FFB.setupTabs(); // deep-link: history.html#awards
 
   buildPayouts();
   buildEarningsTables();

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boys Club FFL - League History</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/data-page.css">
+<link rel="stylesheet" href="styles/league-history.css">
+</head>
+<body>
+
+<nav class="site-nav"></nav>
+<script src="data/league.js"></script>
+<script src="scripts/common.js"></script>
+
+<div class="container">
+  <header>
+    <h1>📜 League History</h1>
+    <p class="subtitle">Sleeper era · <span id="year-range"></span> · Regular season</p>
+  </header>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" data-tab="standings">📊 All-Time Standings</button>
+    <button class="tab-btn" data-tab="rivalries">⚔️ Rivalries</button>
+    <button class="tab-btn" data-tab="records">🏅 Records</button>
+    <button class="tab-btn" data-tab="finishes">📅 Season Finishes</button>
+  </div>
+
+  <!-- ALL-TIME STANDINGS -->
+  <div id="tab-standings" class="tab-panel active">
+    <p class="section-note">Regular season only · Click any column header to re-sort · Hover "All-Play" and "Luck" for what they mean</p>
+    <div class="table-wrap" id="standings-wrap"></div>
+    <p class="section-note ex-heading">Ex-Leaguemates</p>
+    <div class="table-wrap" id="standings-wrap-ex"></div>
+    <p class="section-note">
+      <strong>All-Play</strong> = your record if you'd played every team every week.
+      <strong>Luck</strong> = Win % minus All-Play % (in points) — positive means you won more than your scores deserved.
+      <strong>Playoffs / Titles</strong> come from Sleeper's playoff bracket; titles also include pre-Sleeper
+      champions (2018, on ESPN) from the Season Awards on the Career Earnings page. Hover the 🏆 for the years.
+    </p>
+  </div>
+
+  <!-- RIVALRIES -->
+  <div id="tab-rivalries" class="tab-panel">
+    <div class="rivalry-picker">
+      <select id="rival-a" aria-label="First manager"></select>
+      <span class="vs">vs</span>
+      <select id="rival-b" aria-label="Second manager"></select>
+    </div>
+    <div id="rivalry-detail"></div>
+
+    <p class="section-note">Head-to-head regular-season record — read across: the row's record against the column. Click any cell for details.</p>
+    <div class="table-wrap" id="rivalry-grid"></div>
+  </div>
+
+  <!-- RECORDS -->
+  <div id="tab-records" class="tab-panel">
+    <p class="section-note">Regular-season games only · Top 3 in each category</p>
+    <div class="records-grid" id="records-grid"></div>
+  </div>
+
+  <!-- SEASON FINISHES -->
+  <div id="tab-finishes" class="tab-panel">
+    <p class="section-note">Regular-season finish and record each year · <span class="legend-champ">🏆 champion</span> · <span class="legend-playoffs">made playoffs</span></p>
+    <div class="table-wrap" id="finishes-wrap"></div>
+    <p class="section-note" id="in-progress-note"></p>
+  </div>
+</div>
+
+<!-- Data first, then the page script. Refresh the archive with: node tools/build-sleeper-archive.mjs -->
+<script src="data/sleeper-archive.js"></script>
+<script src="data/managers.js"></script>
+<script src="data/history.js"></script>
+<script src="scripts/league-history.js"></script>
+</body>
+</html>

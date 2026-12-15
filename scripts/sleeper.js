@@ -84,16 +84,27 @@ FFB.sleeper = (function () {
     return weeks.map(txs => (Array.isArray(txs) ? txs : []).filter(tx => tx.status === 'complete'));
   }
 
-  // Matchups for every regular-season week, as an array where index 0 = week 1.
-  async function getMatchupsByWeek(season) {
+  // The league's settings for a season (scoring, playoff start week, etc.).
+  async function getLeagueInfo(season) {
+    return fetchJson(`/league/${leagueIdFor(season)}`);
+  }
+
+  // Number of regular-season weeks = the week before playoffs start (set in Sleeper).
+  async function getRegularSeasonWeeks(season) {
+    const info = await getLeagueInfo(season);
+    return (info.settings?.playoff_week_start || 15) - 1;
+  }
+
+  // Matchups for weeks 1..weekCount, as an array where index 0 = week 1.
+  async function getMatchupsByWeek(season, weekCount) {
     const id = leagueIdFor(season);
     const weeks = await Promise.all(
-      Array.from({ length: FFB.league.regularSeasonWeeks }, (_, i) =>
+      Array.from({ length: weekCount }, (_, i) =>
         fetchJson(`/league/${id}/matchups/${i + 1}`).catch(() => [])
       )
     );
     return weeks.map(wk => (Array.isArray(wk) ? wk : []));
   }
 
-  return { fetchJson, leagueIdFor, getPlayers, playerName, getLeague, getDraftPicks, getTransactionsByWeek, getMatchupsByWeek };
+  return { fetchJson, leagueIdFor, getPlayers, playerName, getLeague, getLeagueInfo, getRegularSeasonWeeks, getDraftPicks, getTransactionsByWeek, getMatchupsByWeek };
 })();

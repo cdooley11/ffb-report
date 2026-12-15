@@ -35,6 +35,7 @@
   const NAV_LINKS = [
     { href: 'index.html',                         label: 'Commish Note' },
     { href: 'history.html',                       label: 'Career Earnings' },
+    { href: 'league-history.html',                label: 'League History' },
     { href: 'Fantasy-Football-Keeper-Rules.html', label: 'League Rules' },
     { href: 'keeper-calculator.html',             label: `${league.currentSeason + 1} Keeper Calculator` },
     { href: 'dashboard.html',                     label: 'Current Roster' },
@@ -49,6 +50,27 @@
         ${NAV_LINKS.map(link => `<a href="${link.href}"${link.href === currentPage ? ' class="active"' : ''}>${FFB.esc(link.label)}</a>`).join('\n        ')}
       </div>`;
   }
+
+  // ---- Tabs -----------------------------------------------------
+  // Wires up <button class="tab-btn" data-tab="x"> + <div class="tab-panel" id="tab-x">.
+  // A URL hash (page.html#x) opens that tab, on load or when the hash changes.
+  FFB.setupTabs = function ({ scrollOnHash = false } = {}) {
+    const buttons = document.querySelectorAll('.tab-btn');
+    const show = name => {
+      buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
+    };
+    buttons.forEach(btn => btn.addEventListener('click', () => show(btn.dataset.tab)));
+
+    const openFromHash = () => {
+      const name = location.hash.slice(1);
+      if (!name || !document.getElementById(`tab-${name}`)) return;
+      show(name);
+      if (scrollOnHash) document.querySelector('.tab-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+  };
 
   // ---- Season text in static HTML -------------------------------
   // <span data-season="current"></span>  → 2026
