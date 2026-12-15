@@ -1,12 +1,12 @@
 // ================================================================
-// history.js — history.html (Career Earnings / Season Awards / Weekly Highs)
-// Data: data/history.js. Years, totals and weekly-win counts are all
+// history.js — history.html (Payouts / Career Earnings / Season Awards / Weekly Highs)
+// Data: data/history.js, plus payouts from data/league.js. Years, totals and weekly-win counts are all
 // calculated from that file, so adding a season there is all it takes.
 // ================================================================
 
 (function () {
   const { esc } = FFB;
-  const { players, awards, weeklyHighs, exLeaguers, aliases = {} } = FFB.history;
+  const { players, awards, weeklyHighs, exLeaguers } = FFB.history;
 
   // Every year that appears anywhere in the data, oldest first.
   const YEARS = [...new Set([
@@ -15,15 +15,31 @@
     ...players.flatMap(p => Object.keys(p.earnings).map(Number)),
   ])].sort((a, b) => a - b);
 
-  const canonical = name => aliases[name] || name;
-
   // Derived per-player stats
   players.forEach(p => {
     p.total = Object.values(p.earnings).reduce((sum, v) => sum + v, 0);
-    p.weeklyWins = Object.values(weeklyHighs).flat().filter(n => n && canonical(n) === p.name).length;
+    p.weeklyWins = Object.values(weeklyHighs).flat().filter(n => n === p.name).length;
   });
 
   document.getElementById('year-range').textContent = `${YEARS[0]}–${YEARS[YEARS.length - 1]}`;
+
+  // ---- PAYOUT BREAKDOWN ----
+  function buildPayouts() {
+    const fmt = n => '$' + n.toLocaleString('en-US');
+    const payouts = FFB.league.payouts.map(p => ({ ...p, total: p.amount * (p.times || 1) }));
+    const pool = payouts.reduce((sum, p) => sum + p.total, 0);
+
+    document.getElementById('payout-grid').innerHTML = payouts.map(p => `
+      <div class="payout-tile">
+        <span class="payout-label">${esc(p.label)}</span>
+        <span class="payout-amount">${fmt(p.total)}</span>
+        ${p.times ? `<span class="payout-detail">${p.times} × ${fmt(p.amount)}</span>` : ''}
+      </div>`).join('') + `
+      <div class="payout-tile payout-total">
+        <span class="payout-label">Total Prize Pool</span>
+        <span class="payout-amount">${fmt(pool)}</span>
+      </div>`;
+  }
 
   // ---- EARNINGS TABLE ----
   const EX = new Set(exLeaguers);
@@ -173,6 +189,7 @@
     });
   });
 
+  buildPayouts();
   buildEarningsTables();
   buildAwardsTable();
   buildWeeklyHighs();

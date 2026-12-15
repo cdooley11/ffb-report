@@ -1,8 +1,8 @@
 // ================================================================
-// 2026 SEASON — weekly high-score winners shown on CommishNote.html.
+// 2026 SEASON — weekly high-score winners shown on index.html (the Commish Note).
 // One entry per week, in order (first entry = Week 1).
 // Copy this file to data/seasons/2027.js to start next season —
-// CommishNote.html loads data/seasons/<season>.js automatically.
+// index.html loads data/seasons/<season>.js automatically.
 // ================================================================
 
 FFB.seasons[2026] = {

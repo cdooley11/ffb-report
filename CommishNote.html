@@ -2,84 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- The Commish Note moved to index.html. This page keeps old links
+     (CommishNote.html#beermile, ?season=2026, …) working. -->
 <title>Boys Club FFL - Commish Note</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/base.css">
-<link rel="stylesheet" href="styles/CommishNote.css">
+<script>location.replace('index.html' + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url=index.html">
 </head>
 <body>
-
-<nav class="site-nav"></nav>
-<script src="data/league.js"></script>
-<script src="scripts/common.js"></script>
-
-<header>
-  <div class="league-name">Boys Club Fantasy Football League</div>
-  <div class="league-season">created by your loving commish</div>
-
-</header>
-
-<main>
-
-  <!-- ===== TAB NAV ===== -->
-  <nav class="tab-nav">
-    <button class="tab-btn active" data-tab="glory">🏆 Hall of Glory</button>
-    <button class="tab-btn" data-tab="standings">⚔️ <span data-season="selected"></span> Best Record vs All</button>
-    <button class="tab-btn" data-tab="weekly">💵 <span data-season="selected"></span> Weekly High</button>
-    <button class="tab-btn" data-tab="beermile">🍺 Beer Mile</button>
-  </nav>
-
-  <!-- ===== HALL OF GLORY ===== -->
-  <div class="tab-panel active" id="tab-glory">
-    <div class="section-title">🏆 Hall of Glory</div>
-    <div class="honors-grid" id="honors-grid"></div>
-  </div>
-
-  <!-- ===== BEST RECORD VS ALL STANDINGS ===== -->
-  <div class="tab-panel" id="tab-standings">
-    <div class="standings-section">
-      <div class="section-title">⚔️ <span data-season="selected"></span> Best Record vs All — Standings</div>
-      <div class="standings-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="center">#</th>
-              <th>Team</th>
-              <th class="center">W</th>
-              <th class="center">L</th>
-              <th class="center">PF</th>
-            </tr>
-          </thead>
-          <tbody id="vsall-standings"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===== WEEKLY PAYOUTS ===== -->
-  <div class="tab-panel" id="tab-weekly">
-    <div class="weeks-section">
-      <div class="section-title">💵 Weekly High-Score Payouts — Weeks 1–17</div>
-      <div class="weeks-grid" id="weeks-grid"></div>
-    </div>
-  </div>
-
-  <!-- ===== BEER MILE ===== -->
-  <div class="tab-panel" id="tab-beermile">
-    <div class="weeks-section">
-      <div class="section-title">🍺 Official Beer Mile Times</div>
-      <div class="weeks-grid" id="beermile-grid"></div>
-    </div>
-  </div>
-
-</main>
-
-<footer>Boys Club Fantasy Football League &nbsp;·&nbsp; <span data-season="selected"></span> Season</footer>
-
-<!-- Data first, then the page script that renders it -->
-<script src="data/hall-of-glory.js"></script>
-<script src="scripts/sleeper.js"></script>
-<script src="scripts/commish-note.js"></script>
+<p>The Commish Note has moved to the <a href="index.html">home page</a>.</p>
 </body>
 </html>

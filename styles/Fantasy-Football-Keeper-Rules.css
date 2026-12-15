@@ -123,6 +123,16 @@ body {
   padding-top: 1.25rem;
 }
 
+.rules-section.first { border-top: none; padding-top: 0; }
+.rules-section .section-sub {
+  text-align: center;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  color: var(--silver);
+  margin-top: -0.6rem;
+}
+
 .rules-section h2 {
   font-family: 'Oswald', sans-serif;
   font-size: 1.3rem;

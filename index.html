@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Boys Club Fantasy Football League</title>
+<title>Boys Club FFL - Commish Note</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/base.css">
-<link rel="stylesheet" href="styles/index.css">
+<link rel="stylesheet" href="styles/CommishNote.css">
 </head>
 <body>
 
@@ -14,103 +14,72 @@
 <script src="data/league.js"></script>
 <script src="scripts/common.js"></script>
 
-<div class="page-content">
-
 <header>
-  <div class="league-name">Boys Club Fantasy Football</div>
-  <div class="league-sub">Commissioner Hub</div>
+  <div class="league-name">Boys Club Fantasy Football League</div>
+  <div class="league-season">created by your loving commish</div>
+
 </header>
 
-<div class="nav-grid">
-  <div class="nav-card gold has-sub" onclick="location.href='CommishNote.html'">
-    <span class="nav-icon">🏆</span>
-    <span class="nav-title">Commish Note</span>
-    <span class="nav-desc">Hall of Glory, weekly high scores, standings, Beer Mile stats</span>
-    <div class="card-sub-links" onclick="event.stopPropagation()">
-      <a href="CommishNote.html#glory">🏆 Hall of Glory</a>
-      <a href="CommishNote.html#standings">⚔️ Best Record vs All</a>
-      <a href="CommishNote.html#weekly">💵 Weekly High</a>
-      <a href="CommishNote.html#beermile">🍺 Beer Mile</a>
-    </div>
+<main>
+
+  <!-- ===== TAB NAV ===== -->
+  <nav class="tab-nav">
+    <button class="tab-btn active" data-tab="glory">🏆 Hall of Glory</button>
+    <button class="tab-btn" data-tab="standings">⚔️ <span data-season="selected"></span> Best Record vs All</button>
+    <button class="tab-btn" data-tab="weekly">💵 <span data-season="selected"></span> Weekly High</button>
+    <button class="tab-btn" data-tab="beermile">🍺 Beer Mile</button>
+  </nav>
+
+  <!-- ===== HALL OF GLORY ===== -->
+  <div class="tab-panel active" id="tab-glory">
+    <div class="section-title">🏆 Hall of Glory</div>
+    <div class="honors-grid" id="honors-grid"></div>
   </div>
 
-  <a class="nav-card purple" href="history.html">
-    <span class="nav-icon">📊</span>
-    <span class="nav-title">Career Earnings</span>
-    <span class="nav-desc">All-time earnings, season awards, and weekly high score history from 2018 to present.</span>
-  </a>
-
-  <a class="nav-card silver" href="Fantasy-Football-Keeper-Rules.html">
-    <span class="nav-icon">📋</span>
-    <span class="nav-title">Keeper Rules</span>
-    <span class="nav-desc">Franchise player format, keeper round progression, and all pre-draft rule exceptions.</span>
-  </a>
-
-  <a class="nav-card teal" href="keeper-calculator.html">
-    <span class="nav-icon">🧮</span>
-    <span class="nav-title">Keeper Calculator</span>
-    <span class="nav-desc">Live Sleeper roster data — instantly see what round each player costs to keep next season.</span>
-  </a>
-
-  <a class="nav-card blue" href="dashboard.html">
-    <span class="nav-icon">📊</span>
-    <span class="nav-title">Current Roster</span>
-    <span class="nav-desc">Full transaction history for every roster — drafts, trades, waivers, and FA adds by team.</span>
-  </a>
-</div>
-
-<div class="payout-section">
-  <div class="info-row">
-    <div>
-      <div class="payout-section-title">💰 Season Payout Breakdown</div>
-      <div class="payout-card">
-        <div class="payout-row">
-          <span class="payout-label">High Points Weekly (17 × $25)</span>
-          <span class="payout-amount">$425</span>
-        </div>
-        <div class="payout-row">
-          <span class="payout-label">Best Regular Season Record</span>
-          <span class="payout-amount">$90</span>
-        </div>
-        <div class="payout-row">
-          <span class="payout-label">Best Record vs All (Regular Season)</span>
-          <span class="payout-amount">$90</span>
-        </div>
-        <div class="payout-row">
-          <span class="payout-label">1st Place</span>
-          <span class="payout-amount">$300</span>
-        </div>
-        <div class="payout-row">
-          <span class="payout-label">2nd Place</span>
-          <span class="payout-amount">$195</span>
-        </div>
-        <div class="payout-row">
-          <span class="payout-label">3rd Place</span>
-          <span class="payout-amount">$100</span>
-        </div>
-        <div class="payout-total">
-          <span class="payout-label">Total Prize Pool</span>
-          <span class="payout-amount">$1,200</span>
-        </div>
-      </div>
-    </div>
-    <div>
-      <div class="payout-section-title">📋 Misc League Rules</div>
-      <div class="rules-card">
-        <ul>
-          <li>Draft is always held the Wednesday before the NFL season kicks off</li>
-          <li>Tie for highest points scored on the week — lowest scoring bench wins the tiebreaker</li>
-          <li>Custom pick your opponent in the Playoffs</li>
-          <li>1st, 2nd &amp; 3rd place receive the 12th, 11th, and 10th draft picks respectively</li>
-          <li>Undefined tiebreakers follow Sleeper default for 1 seed; anything after uses H2H record</li>
-        </ul>
+  <!-- ===== BEST RECORD VS ALL STANDINGS ===== -->
+  <div class="tab-panel" id="tab-standings">
+    <div class="standings-section">
+      <div class="section-title">⚔️ <span data-season="selected"></span> Best Record vs All — Standings</div>
+      <div class="standings-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="center">#</th>
+              <th>Team</th>
+              <th class="center">W</th>
+              <th class="center">L</th>
+              <th class="center">PF</th>
+            </tr>
+          </thead>
+          <tbody id="vsall-standings"></tbody>
+        </table>
       </div>
     </div>
   </div>
-</div>
 
-<footer>Boys Club Fantasy Football League &nbsp;·&nbsp; <span data-season="current"></span> Season</footer>
+  <!-- ===== WEEKLY PAYOUTS ===== -->
+  <div class="tab-panel" id="tab-weekly">
+    <div class="weeks-section">
+      <div class="section-title">💵 Weekly High-Score Payouts — Weeks 1–17</div>
+      <div class="weeks-grid" id="weeks-grid"></div>
+    </div>
+  </div>
 
-</div><!-- /.page-content -->
+  <!-- ===== BEER MILE ===== -->
+  <div class="tab-panel" id="tab-beermile">
+    <div class="weeks-section">
+      <div class="section-title">🍺 Official Beer Mile Times</div>
+      <div class="weeks-grid" id="beermile-grid"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>Boys Club Fantasy Football League &nbsp;·&nbsp; <span data-season="selected"></span> Season</footer>
+
+<!-- Data first, then the page script that renders it -->
+<script src="data/hall-of-glory.js"></script>
+<script src="scripts/sleeper.js"></script>
+<script src="scripts/commish-note.js"></script>
 </body>
 </html>

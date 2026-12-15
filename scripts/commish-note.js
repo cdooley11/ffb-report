@@ -1,5 +1,5 @@
 // ================================================================
-// commish-note.js — CommishNote.html
+// commish-note.js — index.html (the Commish Note, which is the home page)
 // Data: data/hall-of-glory.js (all-time), data/seasons/YYYY.js (per season, loaded automatically)
 // Supports ?season=YYYY to view a past season's standings + weekly winners.
 // ================================================================
@@ -124,7 +124,7 @@
     });
   }
 
-  // ---- Tabs (deep-link with CommishNote.html#beermile) ----
+  // ---- Tabs (deep-link with index.html#beermile) ----
   function setupTabs() {
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {

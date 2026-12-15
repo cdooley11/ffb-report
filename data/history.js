@@ -5,16 +5,14 @@
 // To add a finished season (e.g. 2026), add one entry to EACH of:
 //   1. earnings   — every player's net $ for that year (leave out players who didn't play)
 //   2. awards     — one row for the year
-//   3. weeklyHighs — that year's 17 weekly winners (use null for a week with no payout)
+//   3. weeklyHighs — that year's 17 weekly winners (use null for a week with no payout).
+//      Use the exact same name as in `players` so their weekly-win count is right.
 // Totals and "Weekly Payouts Won" are calculated automatically.
 // ================================================================
 
 FFB.history = {
   // Players who have left the league; shown in a separate "Ex-Leaguemates" table.
   exLeaguers: ['Joe', 'Brendan', 'BP', 'Guy'],
-
-  // Other names a player appears under in weeklyHighs / awards → their name in `players`.
-  aliases: { Peters: 'BP' },
 
   // Net earnings after entry fees, by year. A missing year means they didn't play.
   // playoff = playoff record while in the money (2019 onward).
@@ -57,6 +55,6 @@ FFB.history = {
     2022: ['Bailey', 'Zach', 'Bailey', 'Don', 'Alec', 'Steve', 'Zach', 'Bailey', 'Erik', 'Alec', 'Bailey', 'Zach', 'Erik', 'Zach', 'Brendan', 'Spencer', 'Erik'],
     2023: ['Alec', 'David', 'Alec', 'Zach', 'Zach', 'David', 'David', 'David', 'Christian', 'Alec', 'David', 'David', 'David', 'Borden', 'Erik', 'Bailey', 'Spencer'],
     2024: ['Stock', 'Don', 'Don', 'Erik', 'Zach', 'Borden', 'Borden', 'Bailey', 'Christian', 'Zach', 'Zach', 'Spencer', 'Spencer', 'Christian', 'Bailey', 'Christian', 'David'],
-    2025: ['Christian', 'Erik', 'Bailey', 'Christian', 'Stock', 'Zach', 'Bailey', 'Erik', 'Steve', 'Stock', 'Alec', 'Bailey', 'Spencer', 'Christian', 'Erik', 'Peters', 'Alec'],
+    2025: ['Christian', 'Erik', 'Bailey', 'Christian', 'Stock', 'Zach', 'Bailey', 'Erik', 'Steve', 'Stock', 'Alec', 'Bailey', 'Spencer', 'Christian', 'Erik', 'BP', 'Alec'],
   },
 };

@@ -33,10 +33,9 @@
   // ---- Site nav -------------------------------------------------
   // Edit this list to add/rename/reorder pages — it updates every page.
   const NAV_LINKS = [
-    { href: 'index.html',                         label: 'Home' },
-    { href: 'CommishNote.html',                   label: 'Commish Note' },
+    { href: 'index.html',                         label: 'Commish Note' },
     { href: 'history.html',                       label: 'Career Earnings' },
-    { href: 'Fantasy-Football-Keeper-Rules.html', label: 'Keeper Rules' },
+    { href: 'Fantasy-Football-Keeper-Rules.html', label: 'League Rules' },
     { href: 'keeper-calculator.html',             label: `${league.currentSeason + 1} Keeper Calculator` },
     { href: 'dashboard.html',                     label: 'Current Roster' },
   ];

@@ -13,18 +13,18 @@ JavaScript, with no build step and nothing to install.
 
 | Page | What it shows | Data comes from |
 |---|---|---|
-| `index.html` | Home: links, payout breakdown, misc rules | Typed into the page |
-| `CommishNote.html` | Hall of Glory, Best Record vs All, weekly high scores, Beer Mile | `data/hall-of-glory.js`, `data/seasons/YYYY.js`, Sleeper |
-| `history.html` | Career earnings, season awards, weekly highs (all years) | `data/history.js` |
-| `Fantasy-Football-Keeper-Rules.html` | Keeper rules | Typed into the page |
+| `index.html` | **Home page = the Commish Note**: Hall of Glory, Best Record vs All, weekly high scores, Beer Mile | `data/hall-of-glory.js`, `data/seasons/YYYY.js`, Sleeper |
+| `history.html` | Career Earnings: season payout breakdown, career earnings, season awards, weekly highs (all years) | `data/history.js`, payouts in `data/league.js` |
+| `Fantasy-Football-Keeper-Rules.html` | League Rules: general league rules + keeper rules | Typed into the page |
 | `keeper-calculator.html` | What each rostered player costs to keep next year | Sleeper (current season only) |
 | `dashboard.html` | Every roster's draft/trade/waiver/FA history | Sleeper |
+| `CommishNote.html` | Just a redirect to `index.html`, so old links and bookmarks keep working | — |
 
 ## Folder layout
 
 ```
 data/                    ← the only files you normally edit
-  league.js              ← current season + Sleeper league IDs (edit once a year)
+  league.js              ← current season, Sleeper league IDs, payouts (edit once a year)
   history.js             ← every finished season: earnings, awards, weekly highs
   hall-of-glory.js       ← champions + Beer Mile results (with photos)
   seasons/2026.js        ← this season's weekly high-score winners (with photos)
@@ -79,8 +79,8 @@ so this is what keeps the season around forever.
   ```js
   2026: ['Alec', 'Christian', 'Alec', /* … 17 total */],
   ```
-  If a winner shows up under a nickname (e.g. `'Peters'` for `'BP'`), add it to `aliases`
-  so their weekly-win count stays right.
+  The names must match `players` exactly (e.g. `'BP'`, not `'Peters'`), or that week
+  won't count toward their "Weekly Payouts Won".
 
 Totals, rankings, the year columns and "Weekly Payouts Won" all update automatically.
 
@@ -94,7 +94,7 @@ beerMile: [
   …
 ```
 
-**3. Check it**: open `history.html` and `CommishNote.html` and make sure the new year shows up.
+**3. Check it**: open `history.html` and `index.html` and make sure the new year shows up.
 
 ## Starting a new season (e.g. 2027)
 
@@ -113,10 +113,10 @@ even when you renew the league).
    },
    ```
 3. **New weekly-winners file**: copy `data/seasons/2026.js` to `data/seasons/2027.js`. Change
-   `FFB.seasons[2026]` to `FFB.seasons[2027]` and clear out the entries. CommishNote.html
+   `FFB.seasons[2026]` to `FFB.seasons[2027]` and clear out the entries. The home page
    loads the right file on its own, so there's no HTML to edit.
-4. **Review the typed-in pages** for anything that changed: payouts and misc rules in
-   `index.html`, and the keeper rules page (it describes the 2026→2027 transition).
+4. **Review anything that changed**: `payouts` in `data/league.js`, and the League Rules
+   page (`Fantasy-Football-Keeper-Rules.html`; its keeper section describes the 2026→2027 transition).
 5. **Keeper calculator**: `scripts/keeper-calculator.js` has a transition-year label
    ("Franchise / Round 1" for players drafted in rounds 13–14) tied to the 2026→2027
    rule change. Revisit it if the rules have moved on.
@@ -127,7 +127,7 @@ That's it. The nav ("2028 Keeper Calculator"), page titles and footers all follo
 
 Pages backed by Sleeper accept `?season=YYYY`, as long as that year's league ID is in `data/league.js`:
 
-- `CommishNote.html?season=2026` shows 2026's Best Record vs All and weekly winners
+- `index.html?season=2026` shows 2026's Best Record vs All and weekly winners
 - `dashboard.html?season=2026` shows 2026's rosters and transactions
 
 With no `?season` (or an unknown year), they show the current season.
@@ -138,7 +138,7 @@ The keeper calculator always uses the current season.
 - **Earnings / awards / weekly highs**: these already go back to 2018 in `data/history.js`. To add
   an older year, add it the same way as in the end-of-season checklist. New columns appear automatically.
 - **Weekly winner photos for an old year**: create `data/seasons/2024.js` (same format as 2026),
-  then add that year's league ID to `sleeperLeagueIds` so `CommishNote.html?season=2024` works.
+  then add that year's league ID to `sleeperLeagueIds` so `index.html?season=2024` works.
 - **Finding an old Sleeper league ID**: every league links to the previous season. Open
   `https://api.sleeper.app/v1/league/<this season's id>` in a browser and look for `previous_league_id`.
   Repeat with that ID to go back further.
@@ -148,7 +148,7 @@ The keeper calculator always uses the current season.
 - Put images in `Photos/` and reference them as `Photos/name.jpg`.
 - **Names are case-sensitive online**: `Zach1.JPG` and `zach1.jpg` are different files on GitHub Pages
   even though they're the same on a Mac. Copy the file name exactly. Lowercase is easiest.
-- **Keep them small**: phone photos are 3–5 MB, and CommishNote shows about 30 of them. Shrink a
+- **Keep them small**: phone photos are 3–5 MB, and the home page shows about 30 of them. Shrink a
   photo to 1200px and save it as JPEG with macOS's built-in tool:
   ```sh
   sips -s format jpeg -s formatOptions 80 -Z 1200 ~/Downloads/IMG_1234.HEIC --out Photos/name.jpg

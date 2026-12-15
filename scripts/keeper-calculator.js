@@ -58,7 +58,7 @@
     if (keeperRound <= 0)  return { text: '🔒 Franchise Only',         cls: 'franchise'  };
     if (keeperRound === 1) return { text: 'Round 1 ⚠️',                cls: 'round1'     };
     if (isFa)              return { text: `Round ${keeperRound} (FA)`, cls: 'fa'         };
-    // NOTE: transition-year rule from the 2026→2027 switch (see Keeper Rules page).
+    // NOTE: transition-year rule from the 2026→2027 switch (see League Rules page).
     if (draftRound >= 13)  return { text: 'Franchise / Round 1',       cls: 'transition' };
     return                        { text: `Round ${keeperRound}`,      cls: 'normal'     };
   }

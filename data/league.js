@@ -23,6 +23,17 @@ FFB.league = {
   // Weeks that pay out a weekly high score / count toward "Best Record vs All".
   regularSeasonWeeks: 17,
 
+  // Season payouts, shown at the top of history.html (Career Earnings).
+  // `times` is optional (e.g. 17 weekly payouts). The total is calculated.
+  payouts: [
+    { label: 'High Points Weekly',                  amount: 25, times: 17 },
+    { label: 'Best Regular Season Record',          amount: 90 },
+    { label: 'Best Record vs All (Regular Season)', amount: 90 },
+    { label: '1st Place',                           amount: 300 },
+    { label: '2nd Place',                           amount: 195 },
+    { label: '3rd Place',                           amount: 100 },
+  ],
+
   // Weeks to scan for transactions (adds, drops, trades) on the roster/keeper pages.
   transactionWeeks: 18,
 };

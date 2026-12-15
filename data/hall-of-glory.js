@@ -1,6 +1,6 @@
 // ================================================================
 // HALL OF GLORY + BEER MILE — all-time lists, newest first.
-// Used by CommishNote.html. Photos live in Photos/.
+// Used by index.html (the Commish Note). Photos live in Photos/.
 //
 // After a season: add the new champion at the TOP of `champions`,
 // and the new Beer Mile result at the TOP of `beerMile`.
