@@ -5,21 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boys Club FFL - Keeper Calculator</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/keeper-calculator.css">
 </head>
 <body>
 
-<nav class="site-nav">
-  <a class="site-nav-brand" href="index.html">🏈 Boys Club FFL</a>
-  <div class="site-nav-links">
-    <a href="index.html">Home</a>
-    <a href="CommishNote.html">Commish Note</a>
-    <a href="history.html">Career Earnings</a>
-    <a href="Fantasy-Football-Keeper-Rules.html">Keeper Rules</a>
-    <a href="keeper-calculator.html" class="active">2027 Keeper Calculator</a>
-    <a href="dashboard.html">Current Roster</a>
-  </div>
-</nav>
+<nav class="site-nav"></nav>
+<script src="data/league.js"></script>
+<script src="scripts/common.js"></script>
 
 <div class="container">
   <header>
@@ -38,9 +31,9 @@
 
   <div id="status" class="status-msg">⏳ Fetching league data from Sleeper...</div>
 
-  <div id="controls" class="team-selector" style="display:none">
+  <div id="controls" class="team-selector" hidden>
     <div class="selector-label">Select Team</div>
-    <select id="teamSelect" onchange="switchTeam()">
+    <select id="teamSelect">
       <option>Loading...</option>
     </select>
   </div>
@@ -48,221 +41,7 @@
   <div id="keeper-grid" class="keeper-grid"></div>
 </div>
 
-<script>
-  const LEAGUE_ID = '1385115148011716609';
-  const API = 'https://api.sleeper.app/v1';
-  const PLAYERS_CACHE_KEY = 'sleeper_players_v2';
-  const PLAYERS_CACHE_TS  = 'sleeper_players_ts_v2';
-  const CACHE_TTL = 86400000;
-
-  let playersDB = {};
-  let rosterUserMap = {};
-  let playerEvents = {};
-
-  function setStatus(msg, isError = false) {
-    const el = document.getElementById('status');
-    el.textContent = msg;
-    el.className = 'status-msg' + (isError ? ' error' : '');
-    el.style.display = '';
-  }
-  function hideStatus() { document.getElementById('status').style.display = 'none'; }
-
-  async function fetchJson(url) {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    return res.json();
-  }
-
-  async function getPlayers() {
-    const cached = localStorage.getItem(PLAYERS_CACHE_KEY);
-    const ts = localStorage.getItem(PLAYERS_CACHE_TS);
-    if (cached && ts && Date.now() - Number(ts) < CACHE_TTL) return JSON.parse(cached);
-    setStatus('⏳ Downloading player database (one-time, ~5 MB)...');
-    const data = await fetchJson(`${API}/players/nfl`);
-    try {
-      localStorage.setItem(PLAYERS_CACHE_KEY, JSON.stringify(data));
-      localStorage.setItem(PLAYERS_CACHE_TS, String(Date.now()));
-    } catch (_) {}
-    return data;
-  }
-
-  function addEvent(playerId, week, type, extra) {
-    if (!playerEvents[playerId]) playerEvents[playerId] = [];
-    playerEvents[playerId].push({ week, type, ...extra });
-  }
-
-  // Returns { keeperRound, isFa }
-  // keeperRound: the round the player costs to keep next year
-  // isFa: true if that round came from the FA rule (not draft progression)
-  function computeKeeperInfo(playerId) {
-    const events = (playerEvents[playerId] || []).slice().sort((a, b) => a.week - b.week);
-
-    let draftRound = null;   // current basis round (null = no draft event found yet)
-    let isFaRule   = false;  // whether the current basis is from FA rule
-    let lastDroppedBy = null;
-
-    for (const ev of events) {
-      if (ev.type === 'DRAFTED') {
-        draftRound = ev.round;
-        isFaRule   = false;
-        lastDroppedBy = null;
-      } else if (ev.type === 'DROP') {
-        lastDroppedBy = ev.roster_id;
-      } else if (ev.type === 'WAIVER' || ev.type === 'FA') {
-        if (lastDroppedBy !== null && lastDroppedBy === ev.roster_id) {
-          // Same-team re-add: preserve existing basis
-        } else {
-          // Different team (or never appeared in transactions before): FA rule
-          draftRound = null;
-          isFaRule   = true;
-        }
-        lastDroppedBy = null;
-      } else if (ev.type === 'TRADE') {
-        // Trade moves the player but preserves the draft-round basis
-        lastDroppedBy = null;
-      }
-    }
-
-    if (draftRound !== null) {
-      // Regular draft progression: next year's keeper round = draftRound - 1
-      return { keeperRound: draftRound - 1, isFa: false, draftRound };
-    }
-    // FA rule: keeper round is always 7 (regardless of any prior draft round on a different team)
-    return { keeperRound: 7, isFa: true, draftRound: null };
-  }
-
-  function keeperLabel(keeperRound, isFa, draftRound) {
-    if (keeperRound <= 0)   return { text: '🔒 Franchise Only',     cls: 'franchise'  };
-    if (keeperRound === 1)  return { text: 'Round 1 ⚠️',            cls: 'round1'     };
-    if (isFa)               return { text: `Round ${keeperRound} (FA)`, cls: 'fa'     };
-    if (draftRound >= 13)   return { text: 'Franchise / Round 1',   cls: 'transition' };
-    return                         { text: `Round ${keeperRound}`,  cls: 'normal'     };
-  }
-
-  async function init() {
-    try {
-      setStatus('⏳ Loading player database...');
-      playersDB = await getPlayers();
-
-      setStatus('⏳ Fetching league data...');
-      const [users, rosters, drafts] = await Promise.all([
-        fetchJson(`${API}/league/${LEAGUE_ID}/users`),
-        fetchJson(`${API}/league/${LEAGUE_ID}/rosters`),
-        fetchJson(`${API}/league/${LEAGUE_ID}/drafts`),
-      ]);
-
-      const userMap = Object.fromEntries(users.map(u => [u.user_id, u.display_name || u.username]));
-      rosters.forEach(r => {
-        rosterUserMap[r.roster_id] = userMap[r.owner_id] || `Roster ${r.roster_id}`;
-      });
-
-      setStatus('⏳ Fetching draft picks...');
-      for (const draft of drafts) {
-        const picks = await fetchJson(`${API}/draft/${draft.draft_id}/picks`);
-        picks.forEach(pick => {
-          if (!pick.player_id) return;
-          addEvent(pick.player_id, 0, 'DRAFTED', { round: pick.round, roster_id: pick.roster_id });
-        });
-      }
-
-      setStatus('⏳ Fetching transactions (weeks 1–18)...');
-      const txWeeks = await Promise.all(
-        Array.from({ length: 18 }, (_, i) =>
-          fetchJson(`${API}/league/${LEAGUE_ID}/transactions/${i + 1}`).catch(() => [])
-        )
-      );
-
-      txWeeks.forEach((weekTxs, idx) => {
-        const week = idx + 1;
-        if (!Array.isArray(weekTxs)) return;
-        weekTxs.forEach(tx => {
-          if (tx.status !== 'complete') return;
-          const adds  = tx.adds  || {};
-          const drops = tx.drops || {};
-
-          if (tx.type === 'trade') {
-            Object.entries(adds).forEach(([pid, toId]) => {
-              addEvent(pid, week, 'TRADE', { roster_id: toId });
-            });
-            Object.entries(drops).forEach(([pid, fromId]) => {
-              if (!adds[pid]) addEvent(pid, week, 'DROP', { roster_id: fromId });
-            });
-          } else {
-            Object.entries(adds).forEach(([pid, rosterId]) => {
-              addEvent(pid, week, tx.type === 'waiver' ? 'WAIVER' : 'FA', { roster_id: rosterId });
-            });
-            Object.entries(drops).forEach(([pid, rosterId]) => {
-              if (!adds[pid]) addEvent(pid, week, 'DROP', { roster_id: rosterId });
-            });
-          }
-        });
-      });
-
-      setStatus('⏳ Building rosters...');
-      buildUI(rosters);
-      hideStatus();
-      document.getElementById('controls').style.display = '';
-    } catch (err) {
-      setStatus(`⚠️ Error: ${err.message}`, true);
-    }
-  }
-
-  function buildUI(rosters) {
-    const select = document.getElementById('teamSelect');
-    const grid   = document.getElementById('keeper-grid');
-    select.innerHTML = '';
-    grid.innerHTML   = '';
-
-    rosters.sort((a, b) => a.roster_id - b.roster_id).forEach((roster, idx) => {
-      const name    = rosterUserMap[roster.roster_id];
-      const players = [...(roster.players || []), ...(roster.reserve || [])];
-
-      const opt = document.createElement('option');
-      opt.value = roster.roster_id;
-      opt.textContent = `${name}  (${players.length} players)`;
-      if (idx === 0) opt.selected = true;
-      select.appendChild(opt);
-
-      // Sort players: franchise first, then by round ascending
-      const sorted = players.map(pid => {
-        const { keeperRound, isFa, draftRound } = computeKeeperInfo(pid);
-        return { pid, keeperRound, isFa, draftRound };
-      }).sort((a, b) => {
-        if (a.keeperRound <= 0 && b.keeperRound > 0) return -1;
-        if (b.keeperRound <= 0 && a.keeperRound > 0) return  1;
-        return a.keeperRound - b.keeperRound;
-      });
-
-      sorted.forEach(({ pid, keeperRound, isFa, draftRound }) => {
-        const p = playersDB[pid] || {};
-        const pName   = p.full_name || (`${p.first_name || ''} ${p.last_name || ''}`).trim() || `ID ${pid}`;
-        const pos     = p.position || '?';
-        const nflTeam = p.team || 'FA';
-        const { text, cls } = keeperLabel(keeperRound, isFa, draftRound);
-
-        const card = document.createElement('div');
-        card.className   = 'keeper-card' + (idx === 0 ? ' active' : '');
-        card.dataset.roster = roster.roster_id;
-        card.innerHTML = `
-          <span class="keeper-player-name">${pName}</span>
-          <span class="keeper-cost ${cls}">${text}</span>
-          <div class="keeper-player-meta">
-            <span class="keeper-badge pos">${pos}</span>
-            <span class="keeper-badge nfl">${nflTeam}</span>
-          </div>`;
-        grid.appendChild(card);
-      });
-    });
-  }
-
-  function switchTeam() {
-    const val = document.getElementById('teamSelect').value;
-    document.querySelectorAll('.keeper-card').forEach(c => {
-      c.classList.toggle('active', c.dataset.roster === String(val));
-    });
-  }
-
-  init();
-</script>
+<script src="scripts/sleeper.js"></script>
+<script src="scripts/keeper-calculator.js"></script>
 </body>
 </html>

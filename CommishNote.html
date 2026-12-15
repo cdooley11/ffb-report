@@ -3,23 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fantasy Football League</title>
+<title>Boys Club FFL - Commish Note</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/CommishNote.css">
 </head>
 <body>
 
-<nav class="site-nav">
-  <a class="site-nav-brand" href="index.html">🏈 Boys Club FFL</a>
-  <div class="site-nav-links">
-    <a href="index.html">Home</a>
-    <a href="CommishNote.html" class="active">Commish Note</a>
-    <a href="history.html">Career Earnings</a>
-    <a href="Fantasy-Football-Keeper-Rules.html">Keeper Rules</a>
-    <a href="keeper-calculator.html">2027 Keeper Calculator</a>
-    <a href="dashboard.html">Current Roster</a>
-  </div>
-</nav>
+<nav class="site-nav"></nav>
+<script src="data/league.js"></script>
+<script src="scripts/common.js"></script>
 
 <header>
   <div class="league-name">Boys Club Fantasy Football League</div>
@@ -32,8 +25,8 @@
   <!-- ===== TAB NAV ===== -->
   <nav class="tab-nav">
     <button class="tab-btn active" data-tab="glory">🏆 Hall of Glory</button>
-    <button class="tab-btn" data-tab="standings">⚔️ 2026 Best Record vs All</button>
-    <button class="tab-btn" data-tab="weekly">💵 2026 Weekly High</button>
+    <button class="tab-btn" data-tab="standings">⚔️ <span data-season="selected"></span> Best Record vs All</button>
+    <button class="tab-btn" data-tab="weekly">💵 <span data-season="selected"></span> Weekly High</button>
     <button class="tab-btn" data-tab="beermile">🍺 Beer Mile</button>
   </nav>
 
@@ -46,7 +39,7 @@
   <!-- ===== BEST RECORD VS ALL STANDINGS ===== -->
   <div class="tab-panel" id="tab-standings">
     <div class="standings-section">
-      <div class="section-title">⚔️ 2026 Best Record vs All — Current Standings</div>
+      <div class="section-title">⚔️ <span data-season="selected"></span> Best Record vs All — Standings</div>
       <div class="standings-wrap">
         <table>
           <thead>
@@ -82,200 +75,11 @@
 
 </main>
 
-<footer>Fantasy Football League &nbsp;·&nbsp; 2024 Season</footer>
+<footer>Boys Club Fantasy Football League &nbsp;·&nbsp; <span data-season="selected"></span> Season</footer>
 
-<script>
-  // ================================================================
-  // EDIT YOUR DATA HERE — each entry is its own slot
-  // ================================================================
-
-  // Hall of Glory cards — name and image per award (7 total)
-  const honors = [
-    { icon: '🏆', label: '2025 Champion',        cls: 'card-champion', labelCls: 'gold',   name: 'Zach Akins', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/zach1.JPG' },
-    { icon: '🍺🏃', label: '2025 Beer Mile',      cls: 'card-loser',    labelCls: 'red',    name: 'Ryan Bailey', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/bailey1.JPG' },
-    { icon: '🏆', label: '2024 Champion',         cls: 'card-champion',      labelCls: 'gold',   name: 'Erik Hermansen', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/Erik2024.png' },
-    { icon: '🏆', label: '2023 Champion',        cls: 'card-champion',      labelCls: 'silver', name: 'Steve Carroll', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/Steve2023.png' },
-    { icon: '🏆', label: '2022 Champion',        cls: 'card-champion',      labelCls: 'bronze', name: 'Steve Carroll', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/Steve2022.JPG' },
-    { icon: '🏆', label: '2021 Champion',           cls: 'card-champion',   labelCls: 'green',  name: 'Ryan Bailey', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/Bailey2021.png' },
-    { icon: '🏆', label: '2020 Champion', cls: 'card-champion', labelCls: 'blue',   name: 'Erik Hermansen', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/Erik2020.png' },
-    { icon: '🏆', label: '2019 Champion', cls: 'card-champion', labelCls: 'blue',   name: 'Zach Akins', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/zach2019.JPG' },
-    { icon: '🏆', label: '2018 Champion', cls: 'card-champion', labelCls: 'blue',   name: 'Commish', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/commish2018.JPG' },
-  ];
-
-
-  // Weekly winners — name and image per week (17 total)
-  const weeks = [
-    { name: 'Alec T', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/alec1.png' }, // Week 1
-    { name: 'Commish', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/commish.JPG' }, // Week 2
-    { name: 'Alec T', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/alec4.JPG' }, // Week 3
-    { name: 'Steve Carroll', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/Steve2022.JPG' }, // Week 4
-    { name: 'Bails', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/Bailey2021.png' }, // Week 5
-    { name: 'Stonks', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/stonkbeermile.JPG' }, // Week 6
-    { name: 'Don', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/don.jpeg' }, // Week 7
-    { name: 'Alec T', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/alec2.JPG' }, // Week 8
-    { name: 'Zach A', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/zach2.jpeg' }, // Week 9
-    { name: 'Bails', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/bailey_bike.jpg' }, // Week 10
-    { name: 'Commish', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/commish2.png' }, // Week 11
-    { name: 'Borden', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/borden.jpg' }, // Week 12
-    { name: 'Spenny', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/spenny.jpg' }, // Week 13
-    { name: 'Sydney Sweeny 🤤', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/alec3.JPG' }, // Week 14
-    { name: 'Sydney Sweeny 🤤', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/sydneyjpg.jpg' }, // Week 15
-    { name: 'Sydney Sweeny 🤤', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/sydneyjpg.jpg' }, // Week 16
-    { name: 'Sydney Sweeny 🤤', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/sydneyjpg.jpg' }, // Week 17
-  ];
-
-  // Beer Mile — name, time (MM:SS), and image per year 2018–2025 (8 total)
-  const beerMile = [
-    { year: '2018', name: 'Ryan Bailey', time: '~12 min (PUKED)', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/baileybeermile.png' },
-    { year: '2019', name: 'Alec Todryk', time: '9 min 44 sec', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/alecbeermile.png' },
-    { year: '2020', name: 'Spencer Barrett', time: '~13 min', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/spencerbeermile.JPG' },
-    { year: '2021', name: 'Joe Higgins', time: 'QUITTER', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/crybaby.jpg' },
-    { year: '2022', name: 'Stock', time: '15 min 25 sec', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/stonkbeermile.JPG' },
-    { year: '2023', name: 'Don Heimer', time: '👑8 min 58 sec👑', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/donbeermile.png' },
-    { year: '2024', name: 'Ben Peters', time: 'DOCTOR SAID QUIT', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/quitter.jpg' },
-    { year: '2025', name: 'Ryan Bailey', time: 'CURSED', img: 'https://raw.githubusercontent.com/cdooley11/ffb-report/main/Photos/bailey1.JPG' },
-  ];
-
-  // ================================================================
-
-  // ---- Hall of Glory ----
-  const honorsGrid = document.getElementById('honors-grid');
-  honors.forEach(h => {
-    const card = document.createElement('div');
-    card.className = `honor-card ${h.cls}`;
-    card.innerHTML = `
-      <span class="honor-icon">${h.icon}</span>
-      <span class="honor-label">${h.label}</span>
-      <div class="photo-upload-area">
-        <img alt="Photo" src="${h.img}">
-      </div>
-      <span class="honor-team-label ${h.labelCls}">${h.name}</span>
-    `;
-    honorsGrid.appendChild(card);
-  });
-
-  // ---- Best Record vs All Standings (live from Sleeper) ----
-  async function initVsAllStandings() {
-    const tbody = document.getElementById('vsall-standings');
-    tbody.innerHTML = '<tr><td colspan="5" style="padding:1rem 0.6rem;color:var(--silver);font-family:Oswald,sans-serif;letter-spacing:0.08em;font-size:0.9rem;">⏳ Loading standings...</td></tr>';
-    try {
-      const BASE = 'https://api.sleeper.app/v1';
-      const LID  = '1385115148011716609';
-
-      const [users, rosters] = await Promise.all([
-        fetch(`${BASE}/league/${LID}/users`).then(r => r.json()),
-        fetch(`${BASE}/league/${LID}/rosters`).then(r => r.json()),
-      ]);
-
-      const userMap = Object.fromEntries(users.map(u => [u.user_id, u]));
-      const nameMap = Object.fromEntries(rosters.map(r => {
-        const u = userMap[r.owner_id] || {};
-        return [
-          r.roster_id,
-          u.metadata?.team_name || r.metadata?.team_name || u.display_name || u.username || `Roster ${r.roster_id}`,
-        ];
-      }));
-
-      const rec = {};
-      rosters.forEach(r => { rec[r.roster_id] = { w: 0, l: 0, pf: 0 }; });
-
-      const allWeeks = await Promise.all(
-        Array.from({length: 17}, (_, i) =>
-          fetch(`${BASE}/league/${LID}/matchups/${i + 1}`)
-            .then(r => r.json()).catch(() => [])
-        )
-      );
-
-      allWeeks.forEach(wk => {
-        if (!Array.isArray(wk) || !wk.length) return;
-        // Skip weeks not yet played (all scores are 0)
-        if (wk.reduce((s, m) => s + (m.points || 0), 0) === 0) return;
-
-        wk.forEach(team => {
-          wk.forEach(other => {
-            if (team.roster_id === other.roster_id) return;
-            const tp = team.points || 0, op = other.points || 0;
-            if (tp > op)      rec[team.roster_id].w++;
-            else if (tp < op) rec[team.roster_id].l++;
-            // exact tie: no change (extremely rare)
-          });
-          rec[team.roster_id].pf += team.points || 0;
-        });
-      });
-
-      const sorted = Object.entries(rec)
-        .map(([rid, r]) => ({ name: nameMap[Number(rid)] || `Roster ${rid}`, ...r }))
-        .sort((a, b) => b.w - a.w || a.l - b.l || b.pf - a.pf);
-
-      tbody.innerHTML = '';
-      sorted.forEach((team, i) => {
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td class="rank-num">${i + 1}</td>
-          <td><span class="s-name">${team.name}</span></td>
-          <td class="center"><span class="s-wl">${team.w}</span></td>
-          <td class="center"><span class="s-wl">${team.l}</span></td>
-          <td class="center" style="color:var(--silver);font-size:0.82rem;font-family:'Oswald',sans-serif;">${team.pf.toFixed(1)}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    } catch(err) {
-      document.getElementById('vsall-standings').innerHTML =
-        `<tr><td colspan="5" style="padding:1rem;color:#ef9a9a;">⚠️ ${err.message}</td></tr>`;
-    }
-  }
-  initVsAllStandings();
-
-  // ---- Weekly Payouts ----
-  const weeksGrid = document.getElementById('weeks-grid');
-  weeks.forEach((wk, i) => {
-    const card = document.createElement('div');
-    card.className = 'week-card';
-    card.innerHTML = `
-      <div class="week-num">Week ${i + 1}</div>
-      <div class="week-photo-area">
-        <img alt="Week ${i + 1} winner photo" src="${wk.img}">
-      </div>
-      <span class="week-name-label">${wk.name}</span>
-    `;
-    weeksGrid.appendChild(card);
-  });
-
-  // ---- Beer Mile ----
-  const beerMileGrid = document.getElementById('beermile-grid');
-  beerMile.forEach(bm => {
-    const card = document.createElement('div');
-    card.className = 'week-card';
-    card.innerHTML = `
-      <div class="week-num">${bm.year}</div>
-      <div class="week-photo-area">
-        <img alt="${bm.year} Beer Mile winner" src="${bm.img}">
-      </div>
-      <span class="week-name-label">${bm.name}</span>
-      <span class="beermile-time">${bm.time}</span>
-    `;
-    beerMileGrid.appendChild(card);
-  });
-
-  // ---- Tab switching ----
-  document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-    });
-  });
-
-  // ---- Deep-link to a specific tab via URL hash (e.g. CommishNote.html#beermile) ----
-  const hash = window.location.hash.slice(1);
-  if (hash) {
-    const target = document.querySelector(`.tab-btn[data-tab="${hash}"]`);
-    if (target) {
-      target.click();
-      document.querySelector('.tab-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  }
-</script>
+<!-- Data first, then the page script that renders it -->
+<script src="data/hall-of-glory.js"></script>
+<script src="scripts/sleeper.js"></script>
+<script src="scripts/commish-note.js"></script>
 </body>
 </html>

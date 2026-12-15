@@ -5,21 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boys Club Fantasy Football League</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/index.css">
 </head>
 <body>
 
-<nav class="site-nav">
-  <a class="site-nav-brand" href="index.html">🏈 Boys Club FFL</a>
-  <div class="site-nav-links">
-    <a href="index.html" class="active">Home</a>
-    <a href="CommishNote.html">Commish Note</a>
-    <a href="history.html">Career Earnings</a>
-    <a href="Fantasy-Football-Keeper-Rules.html">Keeper Rules</a>
-    <a href="keeper-calculator.html">2027 Keeper Calculator</a>
-    <a href="dashboard.html">Current Roster</a>
-  </div>
-</nav>
+<nav class="site-nav"></nav>
+<script src="data/league.js"></script>
+<script src="scripts/common.js"></script>
 
 <div class="page-content">
 
@@ -59,7 +52,7 @@
     <span class="nav-desc">Live Sleeper roster data — instantly see what round each player costs to keep next season.</span>
   </a>
 
-    <a class="nav-card blue" href="dashboard.html">
+  <a class="nav-card blue" href="dashboard.html">
     <span class="nav-icon">📊</span>
     <span class="nav-title">Current Roster</span>
     <span class="nav-desc">Full transaction history for every roster — drafts, trades, waivers, and FA adds by team.</span>
@@ -116,7 +109,7 @@
   </div>
 </div>
 
-<footer>Boys Club Fantasy Football League &nbsp;·&nbsp; 2026 Season</footer>
+<footer>Boys Club Fantasy Football League &nbsp;·&nbsp; <span data-season="current"></span> Season</footer>
 
 </div><!-- /.page-content -->
 </body>
