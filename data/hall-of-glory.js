@@ -16,7 +16,7 @@ FFB.hallOfGlory = {
     { year: 2022, name: 'Steve Carroll',  color: 'bronze', img: 'Photos/Steve2022.JPG' },
     { year: 2021, name: 'Ryan Bailey',    color: 'green',  img: 'Photos/Bailey2021.jpg' },
     { year: 2020, name: 'Erik Hermansen', color: 'blue',   img: 'Photos/Erik2020.jpg' },
-    { year: 2019, name: 'Zach Akins',     color: 'blue',   img: 'Photos/zach2.jpg' },
+    { year: 2019, name: 'Zach Akins',     color: 'blue',   img: 'Photos/zach2.jpeg' },
     { year: 2018, name: 'Commish',        color: 'blue',   img: 'Photos/commish2.jpg' },
   ],
 
