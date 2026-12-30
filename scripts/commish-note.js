@@ -1,7 +1,7 @@
 // ================================================================
 // commish-note.js — index.html (the Commish Note, which is the home page)
-// Data: data/hall-of-glory.js (all-time), data/seasons/YYYY.js (per season, loaded automatically)
-// Supports ?season=YYYY to view a past season's standings + weekly winners.
+// Data: data/hall-of-glory.js (all-time) and Sleeper (Best Record vs All)
+// Supports ?season=YYYY to view a past season's Best Record vs All.
 // ================================================================
 
 (function () {
@@ -92,28 +92,6 @@
     }
   }
 
-  // ---- Weekly high-score winners ----
-  // Loads data/seasons/<season>.js on demand, so a new season only needs its file to exist.
-  function renderWeeklyWinners() {
-    const grid = document.getElementById('weeks-grid');
-    const script = document.createElement('script');
-    script.src = `data/seasons/${season}.js`;
-    script.onerror = () => {
-      grid.innerHTML = `<p class="table-msg">No weekly winners yet — create data/seasons/${season}.js</p>`;
-    };
-    script.onload = () => {
-      (FFB.seasons[season]?.weeklyWinners || []).forEach((wk, i) => {
-        const card = document.createElement('div');
-        card.className = 'week-card';
-        card.innerHTML = photoCard({
-          heading: `Week ${i + 1}`, img: wk.img, alt: `Week ${i + 1} winner — ${wk.name}`, name: wk.name,
-        });
-        grid.appendChild(card);
-      });
-    };
-    document.head.appendChild(script);
-  }
-
   // ---- Beer Mile ----
   // Shown oldest → newest.
   function renderBeerMile() {
@@ -131,7 +109,6 @@
 
   renderHallOfGlory();
   renderVsAllStandings();
-  renderWeeklyWinners();
   renderBeerMile();
   FFB.setupTabs({ scrollOnHash: true }); // deep-link: index.html#beermile
 })();

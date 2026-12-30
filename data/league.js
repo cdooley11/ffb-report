@@ -43,5 +43,3 @@ FFB.league = {
   transactionWeeks: 18,
 };
 
-// Season files (data/seasons/YYYY.js) register themselves here.
-FFB.seasons = FFB.seasons || {};
