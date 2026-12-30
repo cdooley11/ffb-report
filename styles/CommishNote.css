@@ -279,58 +279,6 @@ main {
 }
 .standings-wrap td.center { text-align: center; }
 
-/* ---- PAYOUT BREAKDOWN ---- */
-.payout-section {
-  margin-bottom: 2rem;
-}
-.payout-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-left: 3px solid var(--gold);
-  border-radius: 6px;
-  padding: 1.25rem 1.5rem;
-  backdrop-filter: blur(6px);
-  max-width: 480px;
-}
-.payout-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  font-size: 0.9rem;
-}
-.payout-row:last-child { border-bottom: none; }
-.payout-row .payout-label { color: var(--silver); }
-.payout-row .payout-amount {
-  font-family: 'Oswald', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--gold);
-}
-.payout-total {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 2px solid rgba(240,192,48,0.4);
-}
-.payout-total .payout-label {
-  font-family: 'Oswald', sans-serif;
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--white);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.payout-total .payout-amount {
-  font-family: 'Oswald', sans-serif;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--gold);
-}
-
 /* ---- TABS ---- */
 .tab-nav {
   display: flex;
@@ -355,6 +303,15 @@ main {
 }
 .tab-btn:hover { color: var(--white); }
 .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+/* Sub-tabs inside a tab (Career Earnings) — smaller version of the main tabs */
+.sub-nav {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 1.25rem;
+  overflow-x: auto;
+}
+.sub-nav .tab-btn { font-size: 0.85rem; padding: 0.55rem 1.1rem; white-space: nowrap; }
 
 .tab-panel { display: none; }
 .tab-panel.active { display: block; }

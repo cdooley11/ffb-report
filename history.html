@@ -2,61 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Career Earnings moved into a tab on the home page (index.html#earnings).
+     This page keeps old links (history.html, history.html#awards, …) working. -->
 <title>Boys Club FFL - Career Earnings</title>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/base.css">
-<link rel="stylesheet" href="styles/data-page.css">
-<link rel="stylesheet" href="styles/history.css">
+<script>location.replace('index.html' + location.search + (location.hash || '#earnings'));</script>
+<meta http-equiv="refresh" content="0; url=index.html#earnings">
 </head>
 <body>
-
-<nav class="site-nav"></nav>
-<script src="data/league.js"></script>
-<script src="scripts/common.js"></script>
-
-<div class="container">
-  <header>
-    <h1>💰 Career Earnings</h1>
-    <p class="subtitle">Payouts · Career earnings · Season awards · Weekly highs · <span id="year-range"></span></p>
-  </header>
-
-  <!-- PAYOUTS (data/league.js → payouts) -->
-  <section class="payouts">
-    <h2 class="payouts-title">💰 Season Payout Breakdown</h2>
-    <div class="payout-grid" id="payout-grid"></div>
-  </section>
-
-  <div class="tab-nav">
-    <button class="tab-btn active" data-tab="earnings">💰 Career Earnings</button>
-    <button class="tab-btn" data-tab="awards">🏆 Season Awards</button>
-    <button class="tab-btn" data-tab="weekly">📅 Weekly Highs</button>
-  </div>
-
-  <!-- EARNINGS TAB -->
-  <div id="tab-earnings" class="tab-panel active">
-    <p class="section-note">Net earnings after entry fees · Default sort: all-time total · Click any column header to re-sort</p>
-    <div class="table-wrap" id="earnings-wrap"></div>
-    <p class="section-note ex-heading">Ex-Leaguemates</p>
-    <div class="table-wrap" id="earnings-wrap-ex"></div>
-  </div>
-
-  <!-- AWARDS TAB -->
-  <div id="tab-awards" class="tab-panel">
-    <p class="section-note">Season finishes and award winners by year</p>
-    <div class="table-wrap" id="awards-wrap"></div>
-  </div>
-
-  <!-- WEEKLY HIGHS TAB -->
-  <div id="tab-weekly" class="tab-panel">
-    <p class="section-note">Highest weekly scorer — earns a cash payout each week</p>
-    <div class="table-wrap" id="weekly-wrap"></div>
-  </div>
-</div>
-
-<script src="data/sleeper-archive.js"></script>
-<script src="data/managers.js"></script>
-<script src="data/history.js"></script>
-<script src="scripts/history.js"></script>
+<p>Career Earnings has moved to the <a href="index.html#earnings">home page</a>.</p>
 </body>
 </html>

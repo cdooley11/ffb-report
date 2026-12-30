@@ -34,7 +34,6 @@
   // Edit this list to add/rename/reorder pages — it updates every page.
   const NAV_LINKS = [
     { href: 'index.html',                         label: 'Commish Note' },
-    { href: 'history.html',                       label: 'Career Earnings' },
     { href: 'league-history.html',                label: 'League History' },
     { href: 'Fantasy-Football-Keeper-Rules.html', label: 'League Rules' },
     { href: 'keeper-calculator.html',             label: `${league.currentSeason + 1} Keeper Calculator` },
@@ -52,21 +51,26 @@
   }
 
   // ---- Tabs -----------------------------------------------------
-  // Wires up <button class="tab-btn" data-tab="x"> + <div class="tab-panel" id="tab-x">.
+  // Wires up <nav class="tab-nav"><button class="tab-btn" data-tab="x"> + <div class="tab-panel" id="tab-x">.
   // A URL hash (page.html#x) opens that tab, on load or when the hash changes.
-  FFB.setupTabs = function ({ scrollOnHash = false } = {}) {
-    const buttons = document.querySelectorAll('.tab-btn');
-    const show = name => {
-      buttons.forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${name}`));
-    };
+  // Nested tabs: call again with their own nav/prefix, and `parent` = the outer tab
+  // they live in (so page.html#x opens the outer tab too).
+  FFB.setupTabs = function ({ scrollOnHash = false, nav = '.tab-nav', prefix = 'tab-', parent = null } = {}) {
+    const navEl = document.querySelector(nav);
+    const buttons = [...document.querySelectorAll(`${nav} .tab-btn`)];
+    const show = name => buttons.forEach(b => {
+      const on = b.dataset.tab === name;
+      b.classList.toggle('active', on);
+      document.getElementById(prefix + b.dataset.tab)?.classList.toggle('active', on);
+    });
     buttons.forEach(btn => btn.addEventListener('click', () => show(btn.dataset.tab)));
 
     const openFromHash = () => {
       const name = location.hash.slice(1);
-      if (!name || !document.getElementById(`tab-${name}`)) return;
+      if (!buttons.some(b => b.dataset.tab === name)) return;
+      if (parent) document.querySelector(`.tab-btn[data-tab="${parent}"]`)?.click();
       show(name);
-      if (scrollOnHash) document.querySelector('.tab-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (scrollOnHash) navEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
     window.addEventListener('hashchange', openFromHash);
     openFromHash();

@@ -28,7 +28,7 @@ FFB.league = {
     2026: '1385115148011716609',
   },
 
-  // Season payouts, shown at the top of history.html (Career Earnings).
+  // Season payouts, shown at the top of the Career Earnings tab on index.html.
   // `times` is optional (e.g. 17 weekly payouts). The total is calculated.
   payouts: [
     { label: 'High Points Weekly',                  amount: 25, times: 17 },

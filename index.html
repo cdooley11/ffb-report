@@ -6,6 +6,8 @@
 <title>Boys Club FFL - Commish Note</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/tables.css">
+<link rel="stylesheet" href="styles/history.css">
 <link rel="stylesheet" href="styles/CommishNote.css">
 </head>
 <body>
@@ -27,6 +29,7 @@
     <button class="tab-btn active" data-tab="glory">🏆 Hall of Glory</button>
     <button class="tab-btn" data-tab="standings">⚔️ <span data-season="selected"></span> Best Record vs All</button>
     <button class="tab-btn" data-tab="beermile">🍺 Beer Mile</button>
+    <button class="tab-btn" data-tab="earnings">💰 Career Earnings</button>
   </nav>
 
   <!-- ===== HALL OF GLORY ===== -->
@@ -64,6 +67,39 @@
     </div>
   </div>
 
+  <!-- ===== CAREER EARNINGS (data/history.js, payouts in data/league.js) ===== -->
+  <div class="tab-panel" id="tab-earnings">
+    <div class="section-title">💰 Career Earnings · <span id="year-range"></span></div>
+
+    <section class="payouts">
+      <h2 class="payouts-title">Season Payout Breakdown</h2>
+      <div class="payout-grid" id="payout-grid"></div>
+    </section>
+
+    <nav class="sub-nav">
+      <button class="tab-btn active" data-tab="career">💰 Career Earnings</button>
+      <button class="tab-btn" data-tab="awards">🏆 Season Awards</button>
+      <button class="tab-btn" data-tab="weekly">📅 Weekly Highs</button>
+    </nav>
+
+    <div id="sub-career" class="tab-panel active">
+      <p class="section-note">Net earnings after entry fees · Default sort: all-time total · Click any column header to re-sort</p>
+      <div class="table-wrap" id="earnings-wrap"></div>
+      <p class="section-note ex-heading">Ex-Leaguemates</p>
+      <div class="table-wrap" id="earnings-wrap-ex"></div>
+    </div>
+
+    <div id="sub-awards" class="tab-panel">
+      <p class="section-note">Season finishes and award winners by year</p>
+      <div class="table-wrap" id="awards-wrap"></div>
+    </div>
+
+    <div id="sub-weekly" class="tab-panel">
+      <p class="section-note">Highest weekly scorer — earns a cash payout each week</p>
+      <div class="table-wrap" id="weekly-wrap"></div>
+    </div>
+  </div>
+
 </main>
 
 <footer>Boys Club Fantasy Football League &nbsp;·&nbsp; <span data-season="selected"></span> Season</footer>
@@ -72,5 +108,9 @@
 <script src="data/hall-of-glory.js"></script>
 <script src="scripts/sleeper.js"></script>
 <script src="scripts/commish-note.js"></script>
+<script src="data/sleeper-archive.js"></script>
+<script src="data/managers.js"></script>
+<script src="data/history.js"></script>
+<script src="scripts/history.js"></script>
 </body>
 </html>

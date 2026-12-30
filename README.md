@@ -13,13 +13,12 @@ JavaScript, with no build step and nothing to install.
 
 | Page | What it shows | Data comes from |
 |---|---|---|
-| `index.html` | **Home page = the Commish Note**: Hall of Glory, Best Record vs All, Beer Mile | `data/hall-of-glory.js`, Sleeper |
-| `history.html` | Career Earnings: season payout breakdown, career earnings, season awards, weekly highs (all years) | `data/history.js`, payouts in `data/league.js` |
+| `index.html` | **Home page = the Commish Note**: Hall of Glory, Best Record vs All, Beer Mile, and the Career Earnings tab (season payout breakdown, career earnings, season awards, weekly highs — all years) | `data/hall-of-glory.js`, `data/history.js`, payouts in `data/league.js`, Sleeper |
+| `history.html`, `CommishNote.html` | Old addresses that forward to `index.html` (Career Earnings → `index.html#earnings`), so old links and bookmarks still work. Links can open a tab directly: `#earnings`, `#awards`, `#weekly`, `#beermile` | — |
 | `league-history.html` | League History (2019+): all-time regular-season standings, head-to-head rivalries, records, season-by-season finishes (regular season) and final place (after the playoffs and toilet bowl) | `data/sleeper-archive.js` (pulled from Sleeper), names from `data/managers.js` |
 | `Fantasy-Football-Keeper-Rules.html` | League Rules: general league rules + keeper rules | Typed into the page |
 | `keeper-calculator.html` | What each rostered player costs to keep next year | Sleeper (current season only) |
 | `dashboard.html` | Every roster's draft/trade/waiver/FA history | Sleeper |
-| `CommishNote.html` | Just a redirect to `index.html`, so old links and bookmarks keep working | — |
 
 ## Folder layout
 
@@ -33,10 +32,11 @@ data/                    ← the only files you normally edit
 scripts/
   common.js              ← site nav, season helpers, HTML escaping (shared by every page)
   sleeper.js             ← all Sleeper API calls (shared)
-  commish-note.js, history.js, league-history.js, keeper-calculator.js, dashboard.js  ← one per page
+  commish-note.js, history.js (Career Earnings tab), league-history.js, keeper-calculator.js, dashboard.js  ← one per page
 styles/
   base.css               ← colors, background, nav (shared by every page)
-  data-page.css          ← header, tabs and tables shared by Career Earnings + League History
+  tables.css             ← dark data tables (Career Earnings tab + League History)
+  data-page.css          ← League History page header and tabs
   <page>.css             ← styles for one page only
 tools/
   build-sleeper-archive.mjs ← pulls game scores from Sleeper into data/sleeper-archive.js
@@ -121,7 +121,7 @@ You can also run it any time mid-season. It only includes finished weeks. If som
 joined the league, they show up under their Sleeper username: add them to `data/managers.js`
 (the script output and `data/sleeper-archive.js` → `"users"` list their account IDs).
 
-**4. Check it**: open `history.html`, `league-history.html` and `index.html` and make sure the new year shows up.
+**4. Check it**: open `index.html` (including the Career Earnings tab) and `league-history.html` and make sure the new year shows up.
 
 ## Starting a new season (e.g. 2027)
 
@@ -152,7 +152,7 @@ That's it. The nav ("2028 Keeper Calculator"), page titles and footers all follo
 
 Pages backed by Sleeper accept `?season=YYYY`, as long as that year's league ID is in `data/league.js`:
 
-- `index.html?season=2026` shows 2026's Best Record vs All and weekly winners
+- `index.html?season=2026` shows 2026's Best Record vs All
 - `dashboard.html?season=2026` shows 2026's rosters and transactions
 
 With no `?season` (or an unknown year), they show the current season.
@@ -184,7 +184,7 @@ The keeper calculator always uses the current season.
 - Put images in `Photos/` and reference them as `Photos/name.jpg`.
 - **Names are case-sensitive online**: `Zach1.JPG` and `zach1.jpg` are different files on GitHub Pages
   even though they're the same on a Mac. Copy the file name exactly. Lowercase is easiest.
-- **Keep them small**: phone photos are 3–5 MB, and the home page shows about 30 of them. Shrink a
+- **Keep them small**: phone photos are 3–5 MB, and the home page shows all the Hall of Glory and Beer Mile photos at once. Shrink a
   photo to 1200px and save it as JPEG with macOS's built-in tool:
   ```sh
   sips -s format jpeg -s formatOptions 80 -Z 1200 ~/Downloads/IMG_1234.HEIC --out Photos/name.jpg

@@ -1,6 +1,6 @@
 // ================================================================
 // LEAGUE HISTORY — every finished season lives here.
-// Used by history.html (Career Earnings / Season Awards / Weekly Highs).
+// Used by the Career Earnings tab on index.html (Career Earnings / Season Awards / Weekly Highs).
 //
 // To add a finished season (e.g. 2026), add one entry to EACH of:
 //   1. earnings   — every player's net $ for that year (leave out players who didn't play)

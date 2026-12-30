@@ -1,5 +1,5 @@
 // ================================================================
-// history.js — history.html (Payouts / Career Earnings / Season Awards / Weekly Highs)
+// history.js — the Career Earnings tab on index.html (Payouts / Career Earnings / Season Awards / Weekly Highs)
 // Data: data/history.js, plus payouts from data/league.js. Years, totals and weekly-win counts are all
 // calculated from that file, so adding a season there is all it takes.
 // ================================================================
@@ -137,7 +137,7 @@
   }
 
   // Click a sortable column header to sort; click again to flip direction.
-  document.getElementById('tab-earnings').addEventListener('click', e => {
+  document.getElementById('sub-career').addEventListener('click', e => {
     const th = e.target.closest('th[data-sort]');
     if (!th) return;
     const key = th.dataset.sort;
@@ -200,7 +200,8 @@
     document.getElementById('weekly-wrap').innerHTML = html + '</tbody></table>';
   }
 
-  FFB.setupTabs(); // deep-link: history.html#awards
+  // Sub-tabs inside the Career Earnings tab. Deep links: index.html#earnings, #career, #awards, #weekly
+  FFB.setupTabs({ nav: '.sub-nav', prefix: 'sub-', parent: 'earnings', scrollOnHash: true });
 
   buildPayouts();
   buildEarningsTables();
