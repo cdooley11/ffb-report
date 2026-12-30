@@ -96,7 +96,7 @@
       .sort((a, b) => a.roster_id - b.roster_id)
       .forEach((roster, idx) => {
         const name    = ownerName[roster.roster_id];
-        const players = [...(roster.players || []), ...(roster.reserve || [])];
+        const players = [...new Set([...(roster.players || []), ...(roster.reserve || [])])]; // IR players appear in both lists
 
         const opt = document.createElement('option');
         opt.value       = roster.roster_id;

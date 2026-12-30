@@ -126,6 +126,7 @@ td.finish { text-align: center; line-height: 1.2; }
 .finish-record { display: block; font-size: 0.72rem; color: var(--silver); }
 .finish-playoffs { background: rgba(41,128,185,0.14); }
 .finish-champ { background: rgba(240,192,48,0.18); }
+.finish-medal { background: rgba(192,192,192,0.14); }
 .finish-champ .finish-rank { color: var(--gold); }
 tr.ex-row td { opacity: 0.6; }
 .legend-champ { color: var(--gold); }

@@ -15,7 +15,7 @@ JavaScript, with no build step and nothing to install.
 |---|---|---|
 | `index.html` | **Home page = the Commish Note**: Hall of Glory, Best Record vs All, weekly high scores, Beer Mile | `data/hall-of-glory.js`, `data/seasons/YYYY.js`, Sleeper |
 | `history.html` | Career Earnings: season payout breakdown, career earnings, season awards, weekly highs (all years) | `data/history.js`, payouts in `data/league.js` |
-| `league-history.html` | League History (2019+): all-time regular-season standings, head-to-head rivalries, records, season-by-season finishes | `data/sleeper-archive.js` (pulled from Sleeper), names from `data/managers.js` |
+| `league-history.html` | League History (2019+): all-time regular-season standings, head-to-head rivalries, records, season-by-season finishes (regular season) and final place (after the playoffs and toilet bowl) | `data/sleeper-archive.js` (pulled from Sleeper), names from `data/managers.js` |
 | `Fantasy-Football-Keeper-Rules.html` | League Rules: general league rules + keeper rules | Typed into the page |
 | `keeper-calculator.html` | What each rostered player costs to keep next year | Sleeper (current season only) |
 | `dashboard.html` | Every roster's draft/trade/waiver/FA history | Sleeper |
@@ -64,7 +64,7 @@ After each week's high score is decided:
 
 Best Record vs All, rosters and the keeper calculator update themselves from Sleeper.
 Best Record vs All only counts the regular season. It stops at the week before Sleeper's
-playoff start week (week 14 this year), so playoff weeks never change it.
+playoff start week (so weeks 1–14 this year; playoffs start in week 15), and playoff weeks never change it.
 
 ## End of season checklist (after week 17 / the championship)
 
@@ -75,9 +75,9 @@ so this is what keeps the season around forever.
 
 - **`players`**: add the year to every player who played, using their net $ after the entry fee:
   ```js
-  { name: 'Zach', playoff: '11-6', earnings: { 2018: -60, /* … */ 2025: 225, 2026: 140 } },
+  { name: 'Zach', earnings: { 2018: -60, /* … */ 2025: 225, 2026: 140 } },
   ```
-  Update `playoff` if their record in the money changed. Add a new player as a new line.
+  Add a new player as a new line, using the same name as in `data/managers.js`.
   If someone leaves the league, add their name to `exLeaguers`.
 - **`awards`**: add one row:
   ```js
@@ -91,6 +91,18 @@ so this is what keeps the season around forever.
   won't count toward their "Weekly Payouts Won".
 
 Totals, rankings, the year columns and "Weekly Payouts Won" all update automatically.
+"Playoff Record in the Money" updates when you refresh the Sleeper archive (step 3).
+
+**Playoff games decided outside Sleeper** (a replayed week, a commish ruling): Sleeper only
+knows its own result, so add the real one to `playoffCorrections` in `data/history.js`:
+```js
+playoffCorrections: [
+  { year: 2022, place: 3, winner: 'Zach', note: 'Week 17 replayed — Zach beat Alec' },
+],
+```
+`place` is 1 for the title game and 3 for the 3rd-place game. "In the money" means both teams
+could still finish 1st–3rd: the title game, the 3rd-place game and every game leading to them.
+Records start in 2019 (the first Sleeper season); 2018 and earlier playoffs aren't counted.
 
 **2. `data/hall-of-glory.js`**: add the champion and the Beer Mile result at the **top** of each list:
 ```js
@@ -106,7 +118,8 @@ beerMile: [
 ```sh
 node tools/build-sleeper-archive.mjs
 ```
-This rewrites `data/sleeper-archive.js` with every season's scores, playoff teams and champion.
+This rewrites `data/sleeper-archive.js` with every season's scores, playoff teams, champion, final places (1st–12th) and
+in-the-money playoff games (which feed "Playoff Record in the Money" on Career Earnings).
 You can also run it any time mid-season. It only includes finished weeks. If someone new
 joined the league, they show up under their Sleeper username: add them to `data/managers.js`
 (the script output and `data/sleeper-archive.js` → `"users"` list their account IDs).

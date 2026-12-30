@@ -37,6 +37,9 @@ function loadLeagueConfig() {
 
 // Every team that appears anywhere in the winners bracket made the playoffs.
 // champion stays null until the title game is decided.
+// moneyGames: decided playoff games where both teams could still finish 1st–3rd
+// (the title game, the 3rd-place game, and every game feeding into them),
+// as [round, place (1 = title, 3 = 3rd-place, null = earlier round), winnerUid, loserUid].
 function bracketResults(bracket, ownerOf) {
   const teams = new Set();
   let champion = null;
@@ -44,7 +47,21 @@ function bracketResults(bracket, ownerOf) {
     for (const t of [m.t1, m.t2]) if (typeof t === 'number') teams.add(ownerOf[t]);
     if (m.p === 1 && m.w) champion = ownerOf[m.w];
   }
-  return { playoffTeams: [...teams].filter(Boolean), champion };
+
+  const byId = Object.fromEntries((bracket || []).map(m => [m.m, m]));
+  const inMoney = new Set();
+  const walk = m => {
+    if (!m || inMoney.has(m.m)) return;
+    inMoney.add(m.m);
+    for (const from of [m.t1_from, m.t2_from]) if (from) walk(byId[from.w ?? from.l]);
+  };
+  (bracket || []).filter(m => m.p === 1 || m.p === 3).forEach(walk);
+  const moneyGames = (bracket || [])
+    .filter(m => inMoney.has(m.m) && m.w && m.l)
+    .sort((a, b) => a.r - b.r || a.m - b.m)
+    .map(m => [m.r, m.p ?? null, ownerOf[m.w], ownerOf[m.l]]);
+
+  return { playoffTeams: [...teams].filter(Boolean), champion, moneyGames };
 }
 
 // Sleeper re-scores old games when the NFL issues stat corrections, so a few
@@ -81,6 +98,27 @@ function findFlippedGames(weeks, official) {
   return flips;
 }
 
+// Final place (1st–12th) for each team whose placement game is decided.
+// Winners bracket: game p decides places p (winner) and p+1 (loser) — 1st–8th.
+// Losers bracket is a toilet bowl: Sleeper lists the team that LOST on the field
+// as "w" (it advances toward last place), so game p decides places
+// numTeams+1-p ("w") and numTeams-p ("l") — 9th–12th in a 12-team league.
+function finalPlaces(winners, losers, ownerOf, numTeams) {
+  const places = {};
+  for (const m of winners || []) {
+    if (!m.p || !m.w || !m.l) continue;
+    places[ownerOf[m.w]] = m.p;
+    places[ownerOf[m.l]] = m.p + 1;
+  }
+  for (const m of losers || []) {
+    if (!m.p || !m.w || !m.l) continue;
+    places[ownerOf[m.w]] = numTeams + 1 - m.p;
+    places[ownerOf[m.l]] = numTeams - m.p;
+  }
+  delete places.undefined;
+  return places;
+}
+
 async function buildSeason(league, nflState) {
   const id = league.league_id;
   const season = Number(league.season);
@@ -92,10 +130,11 @@ async function buildSeason(league, nflState) {
     lastWeek = Math.min(lastWeek, nflState.week - 1);
   }
 
-  const [users, rosters, bracket] = await Promise.all([
+  const [users, rosters, bracket, losersBracket] = await Promise.all([
     get(`/league/${id}/users`),
     get(`/league/${id}/rosters`),
     get(`/league/${id}/winners_bracket`).catch(() => []), // filled in once playoffs start
+    get(`/league/${id}/losers_bracket`).catch(() => []),
   ]);
   const ownerOf = Object.fromEntries(rosters.map(r => [r.roster_id, r.owner_id]));
 
@@ -123,6 +162,7 @@ async function buildSeason(league, nflState) {
     playoffWeekStart,
     users: Object.fromEntries(users.map(u => [u.user_id, u.display_name || u.username])),
     ...bracketResults(bracket, ownerOf),
+    finalPlaces: finalPlaces(bracket, losersBracket, ownerOf, league.settings?.num_teams || rosters.length), // { uid: place }
     official,
     flippedGames: findFlippedGames(weeks, official), // [week, matchupId]
     weeks,

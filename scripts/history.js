@@ -14,11 +14,31 @@
     ...Object.keys(weeklyHighs).map(Number),
     ...players.flatMap(p => Object.keys(p.earnings).map(Number)),
   ])].sort((a, b) => a - b);
+  // Earnings columns only for years with earnings entered (the current season's
+  // weekly highs can be filled in before its earnings are).
+  const EARN_YEARS = YEARS.filter(y => players.some(p => p.earnings[y] !== undefined));
+
+  // Playoff record in the money (Sleeper era), from the playoff bracket in
+  // data/sleeper-archive.js, with playoffCorrections applied. Finished seasons only.
+  const playoffRecord = {};   // name → { w, l }
+  const nameOf = uid => FFB.managers?.[uid] || uid;
+  Object.entries(FFB.archive?.seasons || {}).forEach(([year, season]) => {
+    if (!season.complete) return;
+    (season.moneyGames || []).forEach(([, place, winUid, loseUid]) => {
+      let [winner, loser] = [nameOf(winUid), nameOf(loseUid)];
+      const fix = (FFB.history.playoffCorrections || []).find(c => c.year === Number(year) && c.place === place);
+      if (fix && fix.winner === loser) [winner, loser] = [loser, winner];
+      (playoffRecord[winner] ||= { w: 0, l: 0 }).w++;
+      (playoffRecord[loser]  ||= { w: 0, l: 0 }).l++;
+    });
+  });
 
   // Derived per-player stats
   players.forEach(p => {
     p.total = Object.values(p.earnings).reduce((sum, v) => sum + v, 0);
     p.weeklyWins = Object.values(weeklyHighs).flat().filter(n => n === p.name).length;
+    const po = playoffRecord[p.name];
+    p.playoff = po ? `${po.w}-${po.l}` : '—';
   });
 
   document.getElementById('year-range').textContent = `${YEARS[0]}–${YEARS[YEARS.length - 1]}`;
@@ -69,7 +89,7 @@
     const colDefs = [
       { key: 'rank',       label: '#',                                  sort: false },
       { key: 'name',       label: 'Player',                             sort: true  },
-      ...YEARS.map(y => ({ key: `y${y}`, label: String(y),             sort: true  })),
+      ...EARN_YEARS.map(y => ({ key: `y${y}`, label: String(y),             sort: true  })),
       { key: 'total',      label: 'Total',                              sort: true  },
       { key: 'weeklyWins', label: 'Weekly Payouts Won',                 sort: true  },
       { key: 'playoff',    label: "Playoff Record in the Money ('19-)", sort: false },
@@ -99,7 +119,7 @@
       html += `<tr>
         <td class="rank-col">${rankDisplay}</td>
         <td class="name-col">${esc(p.name)}</td>
-        ${YEARS.map(y => `<td>${fmtMoney(p.earnings[y])}</td>`).join('')}
+        ${EARN_YEARS.map(y => `<td>${fmtMoney(p.earnings[y])}</td>`).join('')}
         <td class="${totalCls}">${totalStr}</td>
         <td class="muted">${p.weeklyWins}</td>
         <td class="muted">${esc(p.playoff)}</td>

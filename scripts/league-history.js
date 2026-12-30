@@ -343,6 +343,51 @@
   }
 
   // ================================================================
+  // 7. Final place each season (playoff + toilet bowl placement games),
+  //    finished seasons only, with playoffCorrections applied
+  // ================================================================
+  function buildPlaces() {
+    const ordinal = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+    const MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+    const done = seasons.filter(s => s.complete && s.finalPlaces);
+
+    // year → { uid: place }, e.g. the 2022 3rd-place game was replayed
+    const placesFor = s => {
+      const places = { ...s.finalPlaces };
+      (FFB.history?.playoffCorrections || []).filter(c => c.year === s.year).forEach(c => {
+        const uidOf = place => Object.keys(places).find(u => places[u] === place);
+        const winner = Object.keys(places).find(u => nameOf(u) === c.winner);
+        const holder = uidOf(c.place);
+        if (winner && holder && winner !== holder) [places[winner], places[holder]] = [places[holder], places[winner]];
+      });
+      return places;
+    };
+    const byYear = Object.fromEntries(done.map(s => [s.year, placesFor(s)]));
+
+    const people = careerList.map(p => {
+      const list = done.map(s => byYear[s.year][p.uid]).filter(Boolean);
+      return { ...p, list, avg: list.length ? list.reduce((a, b) => a + b, 0) / list.length : 99,
+               top3: list.filter(n => n <= 3).length };
+    }).filter(p => p.list.length)
+      .sort((a, b) => (EX.has(a.name) - EX.has(b.name)) || a.avg - b.avg);
+
+    let html = '<table><thead><tr><th>Manager</th>';
+    done.forEach(s => { html += `<th>${s.year}</th>`; });
+    html += '<th>Avg</th><th>Top 3</th></tr></thead><tbody>';
+    people.forEach(p => {
+      html += `<tr${EX.has(p.name) ? ' class="ex-row"' : ''}><td class="name-col">${esc(p.name)}</td>`;
+      done.forEach(s => {
+        const place = byYear[s.year][p.uid];
+        if (!place) { html += '<td class="dim">—</td>'; return; }
+        const cls = place === 1 ? 'finish-champ' : place <= 3 ? 'finish-medal' : s.playoffTeams.includes(p.uid) ? 'finish-playoffs' : '';
+        html += `<td class="finish ${cls}"><span class="finish-rank">${MEDAL[place] ? MEDAL[place] + ' ' : ''}${ordinal(place)}</span></td>`;
+      });
+      html += `<td class="finish"><span class="finish-rank">${p.avg.toFixed(1)}</span></td><td class="finish">${p.top3}</td></tr>`;
+    });
+    document.getElementById('places-wrap').innerHTML = html + '</tbody></table>';
+  }
+
+  // ================================================================
   // Tabs + page text
   // ================================================================
   FFB.setupTabs(); // deep-link: league-history.html#records
@@ -356,4 +401,5 @@
   setupRivalryPicker();
   buildRecords();
   buildFinishes();
+  buildPlaces();
 })();
