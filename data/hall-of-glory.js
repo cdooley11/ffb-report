@@ -10,6 +10,7 @@
 
 FFB.hallOfGlory = {
   champions: [
+    { year: 2026, name: 'Sydney Sweeney', color: 'gold', img: 'Photos/sydneysweeney.jpg' },
     { year: 2025, name: 'Zach Akins', color: 'gold', img: 'Photos/zach1.JPG' },
     { year: 2024, name: 'Erik Hermansen', color: 'gold', img: 'Photos/Erik2024.jpg' },
     { year: 2023, name: 'Steve Carroll', color: 'silver', img: 'Photos/Steve2023.jpg' },
@@ -22,7 +23,7 @@ FFB.hallOfGlory = {
 
   // time is free text — shown as-is under the name.
   beerMile: [
-    { year: 2025, name: 'Erik Hermansen', time: 'SHORT', img: 'Photos/Erik2020.jpg' },
+    { year: 2026, name: 'Erik Hermansen', time: 'SHORT', img: 'Photos/Erik2020.jpg' },
     { year: 2025, name: 'Ryan Bailey', time: 'CURSED', img: 'Photos/bailey1.JPG' },
     { year: 2024, name: 'Ben Peters', time: 'DOCTOR SAID QUIT', img: 'Photos/quitter.jpg' },
     { year: 2023, name: 'Don Heimer', time: '👑8 min 58 sec👑', img: 'Photos/donbeermile.jpg' },
